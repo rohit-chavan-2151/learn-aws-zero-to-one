@@ -150,3 +150,85 @@ _**Amazon Route 53 concepts**_ :
     - Monitor whether a specified endpoint, such as a web server, is healthy
     - Optionally, get notified when an endpoint becomes unhealthy
     - Optionally, configure DNS failover, so you can reroute internet traffic from an unhealthy resource to a healthy resource
+
+---
+
+### AWS Cloudfront CDN
+
+- Amazon CloudFront is a global content delivery network (CDN) web service that speeds up distribution of your static and dynamic web content, such as .html, .css, .js, and image files, to your users. CloudFront delivers your content through a worldwide network of data centers called edge locations. When a user requests content that you're serving with CloudFront, the request is routed to the edge location that provides the lowest latency (time delay), so that content is delivered with the best possible performance.
+  - If the content is already in the edge location with the lowest latency, CloudFront delivers it immediately.
+  - If the content is not in that edge location, CloudFront retrieves it from an origin that you've defined—such as an Amazon S3 bucket, a MediaPackage channel, or an HTTP server (for example, a web server) that you have identified as the source for the definitive version of your content.
+- As an example, suppose that you're serving an image from a traditional web server, not from CloudFront. For example, you might serve an image, sunsetphoto.png, using the URL https://example.com/sunsetphoto.png.
+- Your users can easily navigate to this URL and see the image. But they probably don't know that their request is routed from one network to another—through the complex collection of interconnected networks that comprise the internet—until the image is found.
+- CloudFront speeds up the distribution of your content by routing each user request through the AWS backbone network to the edge location that can best serve your content. Typically, this is a CloudFront edge server that provides the fastest delivery to the viewer. Using the AWS network dramatically reduces the number of networks that your users' requests must pass through, which improves performance. Users get lower latency—the time it takes to load the first byte of the file—and higher data transfer rates.
+- You also get increased reliability and availability because copies of your files (also known as objects) are now held (or cached) in multiple edge locations around the world.
+
+- **Points of Presence (PoPs)** : A global network of edge locations and regional edge caches for content delivery. Amazon has 400+ Points of Presence (400+ Edge Locations & 10+ Regional Caches) in 90+ cities across 40+ countries. Content is delivered to end users with lower latency.
+  - Each PoP is isolated from the others, which means a failure affecting a single PoP or metropolitan area doesn’t impact the rest of the global network. The AWS network peers with thousands of Tier 1, 2, and 3 telecom carriers globally, is well connected with all major access networks for optimal performance, and has hundreds of terabits of deployed capacity.
+  - Edge locations are seamlessly connected to AWS Regions through the fully redundant AWS network backbone. This backbone is composed of multiple 400 GbE parallel fibers across the globe and interfaces with tens of thousands of networks.
+
+  [AWSCloudfrontGlobalEdgeNetwork](https://docs.aws.amazon.com/images/AmazonCloudFront/latest/DeveloperGuide/images/how-you-configure-cf.png)
+
+- **AWS Edge Locations** : An AWS Edge Location (also called a Point of Presence, or PoP) is a global network site where AWS caches content, terminates TLS connections, and routes traffic closer to end users to lower latency. Unlike AWS Regions and Availability Zones, edge locations do not run general-purpose compute instances like EC2; instead, they support edge networking and delivery services. Edge Locations Work for the following :-
+  - _Content caching_ : When a user requests content through a service like Amazon CloudFront, the nearest edge location checks its local cache. If cached, it responds immediately; if not, it fetches the file from the origin (such as S3 or EC2), stores a copy, and serves it.
+  - _Regional Edge Caches (RECs)_ : Larger cache sites positioned between standard edge locations and origin servers hold less-frequently accessed objects longer to keep cache hit rates high.
+  - _Global scale_ : AWS operates over 700 PoPs and Regional Edge Caches worldwide, connected to AWS Regions over AWS's private fiber backbone.
+
+- **AWS Embedded Points of Presence (PoPs)** : They are compact, AWS-owned caching appliances deployed directly inside Internet Service Provider (ISP) and mobile network operator (MNO) networks to deliver high-volume, cacheable content closer to end users. They extend Amazon CloudFront beyond standard edge locations by serving traffic from inside the viewer's own ISP network, reducing peering congestion, backbone usage, and latency. Some few Key characteristics are :-
+  - _Deployment inside ISP/MNO networks_ : Unlike traditional CloudFront PoPs located within AWS's edge network that peer with ISPs, embedded PoPs sit inside ISP infrastructure—often as compact rack-unit appliances—closer to the "last mile".
+  - _Scale_ : AWS has expanded its embedded PoP footprint to more than 1,550 embedded PoPs globally (in addition to 750+ standard CloudFront edge locations).
+  - _Turnkey & remotely managed_ : Appliances are owned by AWS, self-register and activate once powered and connected, and are remotely monitored and managed by AWS operations.
+  - _Tiered caching integration_ : Embedded PoPs work alongside CloudFront edge locations, Regional Edge Caches (RECs), and Origin Shield to pull and cache objects on demand.
+
+- **How They Differ from Standard CloudFront PoPs** :
+  - _Location_ : Embedded PoPs reside inside ISP networks; standard CloudFront PoPs reside in AWS edge facilities and peer externally with ISPs.
+  - _Traffic path_ : Content served from an embedded PoP avoids crossing external peering links, transit links, or internet exchange points (IXPs) when already cached inside the subscriber's ISP.
+  - _Compliance note_ : Because embedded PoPs run on third-party ISP infrastructure, content served through them is excluded from certain CloudFront compliance scopes (such as PCI, HIPAA, and SOC).
+
+- **Set up a CloudFront to deliver content** : You create a CloudFront distribution to tell CloudFront where you want content to be delivered from, and the details about how to track and manage content delivery. Then CloudFront uses computers—edge servers—that are close to your viewers to deliver that content quickly when someone wants to see it or use it.
+
+  ![SetupCloudfrontCDN](https://docs.aws.amazon.com/images/AmazonCloudFront/latest/DeveloperGuide/images/how-you-configure-cf.png)
+
+- How you configure CloudFront to deliver your content :-
+  - You specify origin servers, like an Amazon S3 bucket or your own HTTP server, from which CloudFront gets your files which will then be distributed from CloudFront edge locations all over the world.
+  - An origin server stores the original, definitive version of your objects. If you're serving content over HTTP, your origin server is either an Amazon S3 bucket or an HTTP server, such as a web server. Your HTTP server can run on an Amazon Elastic Compute Cloud (Amazon EC2) instance or on a server that you manage; these servers are also known as custom origins.
+  - You upload your files to your origin servers. Your files, also known as objects, typically include web pages, images, and media files, but can be anything that can be served over HTTP.
+  - If you're using an Amazon S3 bucket as an origin server, you can make the objects in your bucket publicly readable, so that anyone who knows the CloudFront URLs for your objects can access them. You also have the option of keeping objects private and controlling who accesses them.
+  - You create a CloudFront distribution, which tells CloudFront which origin servers to get your files from when users request the files through your web site or application. At the same time, you specify details such as whether you want CloudFront to log all requests and whether you want the distribution to be enabled as soon as it's created.
+  - CloudFront assigns a domain name to your new distribution that you can see in the CloudFront console, or that is returned in the response to a programmatic request, for example, an API request. If you like, you can add an alternate domain name to use instead.
+  - CloudFront sends your distribution's configuration (but not your content) to all of its edge locations or points of presence (POPs)— collections of servers in geographically-dispersed data centers where CloudFront caches copies of your files.
+  - As you develop your website or application, you use the domain name that CloudFront provides for your URLs. For example, if CloudFront returns d111111abcdef8.cloudfront.net as the domain name for your distribution, the URL for logo.jpg in your Amazon S3 bucket (or in the root directory on an HTTP server) is https://d111111abcdef8.cloudfront.net/logo.jpg.
+    - Or you can set up CloudFront to use your own domain name with your distribution. In that case, the URL might be https://www.example.com/logo.jpg.
+  - Optionally, you can configure your origin server to add headers to the files, to indicate how long you want the files to stay in the cache in CloudFront edge locations. By default, each file stays in an edge location for 24 hours before it expires. The minimum expiration time is 0 seconds; there isn't a maximum expiration time.
+
+- **How CloudFront delivers content** : After some initial setup, CloudFront works together with your website or application and speeds up delivery of your content. This section explains how CloudFront serves your content when viewers request it.
+
+- After you configure CloudFront to deliver your content, here’s what happens when users request your objects :-
+  - A user accesses your website or application and sends a request for an object, such as an image file or an HTML file.
+  - DNS routes the request to the CloudFront POP (edge location) that can best serve the request, typically the nearest CloudFront POP in terms of latency.
+  - CloudFront checks its cache for the requested object. If the object is in the cache, CloudFront returns it to the user. If the object is not in the cache, CloudFront does the following:
+    - CloudFront compares the request with the specifications in your distribution and forwards the request to your origin server for the corresponding object—for example, to your Amazon S3 bucket or your HTTP server.
+    - The origin server sends the object back to the edge location.
+    - As soon as the first byte arrives from the origin, CloudFront begins to forward the object to the user. CloudFront also adds the object to the cache for the next time someone requests it.
+
+  ![CloudfrontRoutingTraffic](https://docs.aws.amazon.com/images/AmazonCloudFront/latest/DeveloperGuide/images/how-cloudfront-delivers-content.png)
+
+- **How CloudFront works with regional edge caches** : CloudFront points of presence (also known as POPs or edge locations) make sure that popular content can be served quickly to your viewers. CloudFront also has regional edge caches that bring more of your content closer to your viewers, even when the content is not popular enough to stay at a POP, to help improve performance for that content.
+- Regional edge caches help with all types of content, particularly content that tends to become less popular over time. Examples include user-generated content, such as video, photos, or artwork; e-commerce assets such as product photos and videos; and news and event-related content that might suddenly find new popularity.
+
+- _How regional caches work_ : Regional edge caches are CloudFront locations that are deployed globally, close to your viewers. They’re located between your origin server and the POPs—global edge locations that serve content directly to viewers. As objects become less popular, individual POPs might remove those objects to make room for more popular content.
+  - Regional edge caches have a larger cache than an individual POP, so objects remain in the cache longer at the nearest regional edge cache location. This helps keep more of your content closer to your viewers, reducing the need for CloudFront to go back to your origin server, and improving overall performance for viewers.
+  - When a viewer makes a request on your website or through your application, DNS routes the request to the POP that can best serve the user’s request. This location is typically the nearest CloudFront edge location in terms of latency.
+  - In the POP, CloudFront checks its cache for the requested object. If the object is in the cache, CloudFront returns it to the user. If the object is not in the cache, the POP typically goes to the nearest regional edge cache to fetch it. For more information about when the POP skips the regional edge cache and goes directly to the origin, see the following note.
+    - In the regional edge cache location, CloudFront again checks its cache for the requested object. If the object is in the cache, CloudFront forwards it to the POP that requested it. As soon as the first byte arrives from regional edge cache location, CloudFront begins to forward the object to the user. CloudFront also adds the object to the cache in the POP for the next time someone requests it.
+    - For objects not cached at either the POP or the regional edge cache location, CloudFront compares the request with the specifications in your distributions and forwards the request to the origin server. After your origin server sends the object back to the regional edge cache location, it is forwarded to the POP, and then CloudFront forwards it to the user.
+    - In this case, CloudFront also adds the object to the cache in the regional edge cache location in addition to the POP for the next time a viewer requests it. This makes sure that all of the POPs in a region share a local cache, eliminating multiple requests to origin servers. CloudFront also keeps persistent connections with origin servers so objects are fetched from the origins as quickly as possible.
+  - The following diagram illustrates how requests and responses flow through CloudFront edge locations and regional edge caches.
+
+  ![CloudfrontRegionalCache](https://docs.aws.amazon.com/images/AmazonCloudFront/latest/DeveloperGuide/images/regional-edge-caches.png)
+
+> Edge servers in Asia-Pacific
+>
+> > Points of Presence (PoPs) in Asia-Pacific INDIA : (Total - 7) Bengaluru, Chennai, Hyderabad, Kolkata, Mumbai, New Delhi, Pune
+>
+> > Embedded Points of Presence (PoPs) in Asia-Pacific INDIA : (Total - 46) Ahmedabad, Ambala, Asansol, Bengaluru, Bhiwani, Bhopal, Bhubaneswar, Chandigarh, Chennai, Coimbatore, Ernakulam, Guwahati, Hosur, Hyderabad, Jaipur, Jammu, Kanpur, Kolkata, Kozhikode, Lucknow, Ludhiana, Mangaluru, Meerut, Mohali, Moradabad, Mumbai, Nagpur, Nellore, New Delhi, Palghar, Patna, Pune, Raipur, Rajamahendravaram, Rajkot, Ranchi, Shillong, Shimla, Srinagar, Surat, Thiruvananthapuram, Thrissur, Vadodara, Vijayawada, Visakhapatnam, Warangal

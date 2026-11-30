@@ -17,6 +17,10 @@ The AWS Cloud infrastructure is built around AWS Regions and Availability Zones.
   - Structure : A single zone can house up to five physical data centers, but no two availability zones ever share the exact same physical building or infrastructure
 - **AWS Regional Services** : Each region has a specific set of services it can offer.
 - **Points of Presence (PoPs)** : A global network of edge locations and regional edge caches for content delivery. Amazon has 400+ Points of Presence (400+ Edge Locations & 10+ Regional Caches) in 90+ cities across 40+ countries. Content is delivered to end users with lower latency.
+- **AWS Edge Locations** : An AWS Edge Location (also called a Point of Presence, or PoP) is a global network site where AWS caches content, terminates TLS connections, and routes traffic closer to end users to lower latency. Unlike AWS Regions and Availability Zones, edge locations do not run general-purpose compute instances like EC2; instead, they support edge networking and delivery services. Edge Locations Work for the following :-
+  - _Content caching_ : When a user requests content through a service like Amazon CloudFront, the nearest edge location checks its local cache. If cached, it responds immediately; if not, it fetches the file from the origin (such as S3 or EC2), stores a copy, and serves it.
+  - _Regional Edge Caches (RECs)_ : Larger cache sites positioned between standard edge locations and origin servers hold less-frequently accessed objects longer to keep cache hit rates high.
+  - _Global scale_ : AWS operates over 700 PoPs and Regional Edge Caches worldwide, connected to AWS Regions over AWS's private fiber backbone.
 
 - **How to choose an AWS Region?**
   - Compliance with data governance and legal requirements : data never leaves a region without your explicit permission
