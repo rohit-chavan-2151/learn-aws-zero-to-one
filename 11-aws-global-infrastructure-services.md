@@ -303,3 +303,56 @@ AWS Global Accelerator is a networking service that routes user traffic over the
 | Supported Origins / Endpoints | S3, ALB, NLB, EC2, API Gateway, MediaPackage, custom HTTP servers                            | ALB, NLB, EC2 instances, Elastic IP addresses                                                                   |
 | Pricing Model                 | Pay-as-you-go for data transfer out and HTTP/HTTPS requests (includes a permanent Free Tier) | Fixed hourly fee per accelerator plus a Data Transfer-Premium (DT-Premium) fee (no Free Tier)                   |
 | Ideal Use Cases               | Websites, video streaming, static S3 assets, REST/GraphQL APIs, edge authentication          | Online gaming (UDP), VoIP, IoT (MQTT), static IP allowlisting, multi-region disaster recovery                   |
+
+---
+
+#### AWS Outposts
+
+AWS Outposts is a fully managed service that extends AWS infrastructure, services, APIs, and tools to customer premises. By providing local access to AWS managed infrastructure, AWS Outposts enables customers to build and run applications on premises using the same programming interfaces as in AWS Regions, while using local compute and storage resources for lower latency and local data processing needs. It lets you run AWS compute and storage locally while staying connected to a parent AWS Region.
+
+An Outpost is a pool of AWS compute and storage capacity deployed at a customer site. AWS operates, monitors, and manages this capacity as part of an AWS Region. You can create subnets on your Outpost and specify them when you create AWS resources such as EC2 instances, EBS volumes, ECS clusters, and RDS instances. Instances in Outpost subnets communicate with other instances in the AWS Region using private IP addresses, all within the same VPC.
+
+- **Form Factors of AWS Outposts** :
+  - _Outposts racks_ : Standard 42U racks delivered and installed by AWS for data centers or colocation spaces, scaling from a single rack up to 96 racks.
+  - _Outposts servers_ : Compact 1U (AWS Graviton2) and 2U (Intel Xeon Scalable) servers designed for spaces with limited room, such as retail stores, clinics, or branch offices
+
+- **Key Capabilities & Services** :
+  - _Consistent hybrid operations_ : Extend an Amazon VPC onto your Outpost using dedicated subnets and manage resources with familiar AWS tools, APIs, and console workflows.
+  - _Local AWS services_ : Run core services locally—including Amazon EC2, ECS, EKS, EBS, S3, and RDS—depending on your form factor and generation.
+  - _AWS-managed hardware_ : AWS handles hardware monitoring, patching, and maintenance while connecting back to the AWS Region over a service link (such as AWS Direct Connect or VPN).
+
+- **Common Use Cases** :
+  - _Low-latency workloads_ : Real-time manufacturing, financial trading, or local system integrations that cannot tolerate round-trip delays to a cloud region.
+  - _Local data processing_ : Processing large datasets on-site before syncing or archiving data in the cloud.
+  - _Data residency_ : Keeping sensitive or regulated data physically on-premises while using cloud-native tools
+
+---
+
+### AWS Local Zones
+
+AWS Local Zones extend an AWS Region to bring compute, storage, database, networking, and AI/ML services closer to specific metropolitan areas for single-digit millisecond latency. Managed by AWS across 30+ metros globally, they let you run latency-sensitive or local workloads using the same APIs and tools as a standard AWS Region without building or managing on-premises data centers. You can use Local Zones to provide your users with low-latency access to your applications.
+
+- Here are some reasons to use AWS Local Zones :
+  - _Run low-latency applications at the edge_ — Build and deploy applications close to end users to enable real-time gaming, live streaming, augmented and virtual reality (AR/VR), virtual workstations, and more.
+  - _Simplify hybrid cloud migrations_ — Migrate your applications to a nearby AWS Local Zone, while still meeting the low-latency requirements of hybrid deployment.
+  - _Meet stringent data residency requirements_ — Comply with state and local data residency requirements in sectors such as healthcare, financial services, iGaming, and government.
+
+- **How AWS Local Zones work** :
+  - A Local Zone is an extension of an AWS Region in geographic proximity to your users. Local Zones have their own connections to the internet and support Direct Connect, so that resources created in a Local Zone can serve applications that require low latency.
+  - To use a Local Zone, you must first enable it. Next, you create a subnet in the Local Zone. Finally, you launch resources in the Local Zone subnet.
+  - The following diagram illustrates an account with a VPC in the AWS Region us-west-2 that is extended to the Local Zone us-west-2-lax-1. Each zone in the VPC has one subnet, and each subnet has one EC2 instance.
+
+    ![AWSLocalZones](https://docs.aws.amazon.com/images/local-zones/latest/ug/images/region-with-lzs.png)
+
+- _VPC extension_ : You enable a Local Zone and extend your parent Region's Virtual Private Cloud (VPC) into it by creating a subnet mapped to that Local Zone.
+- _Management_ : Configured and managed through the AWS Management Console, AWS CLI, or SDKs, with control plane operations tied to the parent Region.
+- _Networking_ : Supports local internet access and AWS Direct Connect (which can bypass the parent Region to reach the Local Zone directly). Note that some networking features—such as AWS Site-to-Site VPN and certain VPC endpoints or Transit Gateway/Cloud WAN attachments—are unavailable or behave differently in Local Zone subnets.
+- _Pricing_ : There is no extra fee just to enable a Local Zone; you pay for the resources you run, and instance/resource pricing can differ from the parent Region. For Asia-Pacific region in India, we have 2 local zones in Delhi (ap-south-1-del-1a) and in Kolkata (ap-south-1-ccu-1a).
+
+- **Key Use Cases** :
+  - _Low-latency applications_ : Real-time gaming, live streaming, AR/VR, virtual workstations, and financial trading.
+  - _Data residency and compliance_ : Keeping data processing and storage within specific jurisdictions for healthcare, financial services, iGaming, or government rules.
+  - _AI/ML workloads_ : Distributed AI/ML inference across locations, plus large-scale training and fine-tuning in select metros.
+  - _Hybrid cloud migration_ : Connecting local systems or modernizing legacy apps with low-latency access to AWS.
+
+---
