@@ -144,3 +144,76 @@ Topics: Publishers send messages to a named topic, which acts as a communication
     - Detect errors and retries in Amazon SNS message flows to troubleshoot failed deliveries or slow processing times.
 
 ---
+
+### Amazon Kinesis
+
+Amazon Kinesis is a suite of fully managed AWS services for collecting, processing, and analyzing real-time streaming data and video at scale.
+
+#### Amazon Kinesis Data Streams
+
+You can use Amazon Kinesis Data Streams to collect and process large streams of data records in real time. You can create data-processing applications, known as consumers. A consumer reads data from a data stream as data records. You can send the processed records to dashboards, use them to generate alerts, dynamically change pricing and advertising strategies, or send data to a variety of other AWS services.
+
+- A consumer is either a stream consumer, which reads the stream directly, or a queue consumer, which consumes the stream through a queue. The two suit different kinds of processing.
+- A stream consumer reads the records of a shard in order, which suits stateful processing, where processing one record depends on the records before it, for use cases such as live analytics, personalization, and anomaly and pattern detection.
+  - Each shard is processed by one stream consumer instance at a time, which preserves the order of the records in that shard so that the stream consumer can keep an accurate state.
+- A queue consumer receives each record independently, which suits stateless processing, for use cases such as microservice integration, order processing, and per-record inference. Queue consumer instances do not lease shards, so you add instances to process more records in parallel.
+  - A queue delivers each record at least once and does not necessarily deliver records in the order that producers wrote them to the stream, so design your queue consumer to be idempotent, so that processing the same record more than once is safe. One record that fails does not hold up the ones behind it.
+- A stream and its queues carry the same records, so both kinds of consumer can process the same data at the same time. You can also have Kinesis Data Streams deliver the data for you, without running a consumer, to streaming tables on Apache Iceberg or to Amazon S3.
+
+- **What can I do with Kinesis Data Streams?** : You can use Kinesis Data Streams for rapid and continuous data intake and aggregation. The type of data used can include IT infrastructure log data, application logs, social media, market data feeds, web clickstream data, and business events such as orders, payments, and sign-ups. Records are available to consumers within a second of being written, so you can process them in real time. The following are typical scenarios for using Kinesis Data Streams :-
+  - _Accelerated log and data feed intake and processing_ : You can have producers push data directly into a stream. For example, push system and application logs and they are available for processing in seconds. This prevents the log data from being lost if the front end or application server fails. Kinesis Data Streams provides accelerated data feed intake because you don't batch the data on the servers before you submit it for intake.
+  - _Real-time metrics and reporting_ : You can use data collected into Kinesis Data Streams for simple data analysis and reporting in real time. For example, your data-processing application can work on metrics and reporting for system and application logs as the data is streaming in, rather than wait to receive batches of data.
+  - _Real-time data analytics_ : This combines the power of parallel processing with the value of real-time data. For example, process website clickstreams in real time, and then analyze site usability engagement using multiple different consumers running in parallel.
+  - _Complex stream processing_ : You can create Directed Acyclic Graphs (DAGs) of consumers and data streams. This typically involves putting data from multiple consumers into another stream for downstream processing by a different consumer.
+  - _Work distribution and background processing_ : You can consume a stream through a queue to distribute records as units of work across many workers. For example, handle each record as an order to fulfill, a background job to run, or a notification to send. A record that a worker cannot process does not hold up the records behind it.
+  - _Continuous delivery to a data lake_ : You can have Kinesis Data Streams deliver records to streaming tables on Apache Iceberg or to general purpose Amazon S3 buckets, with no consumer to run and no infrastructure to manage. For example, land card transactions as queryable Iceberg tables for later analysis while a consumer processes the same records in real time.
+
+#### Amazon Data Firehose
+
+Amazon Data Firehose is a fully managed service for delivering real-time streaming data to destinations such as Amazon Simple Storage Service (Amazon S3), Amazon Redshift, Amazon OpenSearch Service, Amazon OpenSearch Serverless, Splunk, Apache Iceberg Tables, and any custom HTTP endpoint or HTTP endpoints owned by supported third-party service providers, including Datadog, Dynatrace, LogicMonitor, MongoDB, New Relic, Coralogix, and Elastic.
+
+With Amazon Data Firehose, you don't need to write applications or manage resources. You configure your data producers to send data to Amazon Data Firehose, and it automatically delivers the data to the destination that you specified. You can also configure Amazon Data Firehose to transform your data before delivering it.
+
+- **Some key concepts** :
+  - _Firehose stream_ : The underlying entity of Amazon Data Firehose. You use Amazon Data Firehose by creating a Firehose stream and then sending data to it.
+  - _Record_ : The data of interest that your data producer sends to a Firehose stream. A record can be as large as 1,000 KB.
+  - _Data producer_ : Producers send records to Firehose streams. For example, a web server that sends log data to a Firehose stream is a data producer. You can also configure your Firehose stream to automatically read data from an existing Kinesis data stream, and load it into destinations.
+  - _Buffer size and buffer interval_ : Amazon Data Firehose buffers incoming streaming data to a certain size or for a certain period of time before delivering it to destinations. Buffer Size is in MBs and Buffer Interval is in seconds.
+
+#### Amazon Managed Service for Apache Flink
+
+With Amazon Managed Service for Apache Flink, you can use Java, Scala, Python, or SQL to process and analyze streaming data. The service enables you to author and run code against streaming sources and static sources to perform time-series analytics, feed real-time dashboards, and metrics.
+
+You can build applications with the language of your choice in Managed Service for Apache Flink using open-source libraries based on Apache Flink. Apache Flink is a popular framework and engine for processing data streams.
+
+Managed Service for Apache Flink provides the underlying infrastructure for your Apache Flink applications. It handles core capabilities like provisioning compute resources, AZ failover resilience, parallel computation, automatic scaling, and application backups (implemented as checkpoints and snapshots). You can use the high-level Flink programming features (such as operators, functions, sources, and sinks) in the same way that you use them when hosting the Flink infrastructure yourself.
+
+---
+
+#### Amazon MQ
+
+Amazon MQ is a managed message broker service for Apache ActiveMQ Classic and RabbitMQ that manages the setup, operation, and maintenance of message brokers. You can create a new Amazon MQ broker using industry standard messaging protocols, or migrate existing message brokers to Amazon MQ without rewriting messaging code.
+
+A broker is a message broker environment running on Amazon MQ. It is the basic building block of Amazon MQ. A message broker allows software applications and components to communicate using various programming languages, operating systems, and formal messaging protocols. You can use Amazon MQ brokers for communication between large scale, cloud native applications and components.
+
+- **Some key features** :
+  - _Managed maintenance and version upgrades_ : Amazon MQ performs maintenance and version upgrades for a message broker during your scheduled maintenance window.
+  - _Monitor brokers with CloudWatch_ : Amazon MQ is integrated with Amazon CloudWatch so you can view and analyze metrics for your brokers and queues. You can view and analyze metrics from the Amazon MQ console, the CloudWatch console, command line, and API. Metrics are automatically collected and pushed to CloudWatch every minute.
+  - _Security_ : Amazon MQ provides encryption of your messages at rest and in transit. Connections to the broker use SSL, and access can be restricted to a private endpoint within your Amazon VPC. Additionally, you can use AWS Identity and Access Management (IAM) to control the actions your IAM users and groups can take on specific Amazon MQ brokers.
+  - _Quorum queues for RabbitMQ on Amazon MQ_ : Quorum queues are a replicated queue type made up of a leader node (primary replica) and follower nodes (other replicas). Each node is in a different availability zone, so if one node is temporarily unavailable, message delivery continues with a newly elected leader replica in another availability zone. Quorum queues are useful for handling poison messages, which occur when a message fails and is requeued multiple times.
+  - _Cross-Region data replication for ActiveMQ on Amazon MQ_ : Cross-Region data replication (CRDR) allows for asynchronous message replication from the primary broker in a primary AWS Region to the replica broker in a replica Region. By issuing a failover request to the Amazon MQ API, the current replica broker is promoted to the primary broker role, and the current primary broker is demoted to the replica role.
+
+---
+
+#### Difference between Amazon SQS, Amazon MQ, and Amazon SNS
+
+| Feature            | Amazon SQS                                     | Amazon SNS                                                                         | Amazon MQ                                            |
+| ------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Messaging Model    | Point-to-Point (Queue)                         | Publish / Subscribe (Topic)                                                        | Both (Queues and Topics)                             |
+| Delivery Mechanism | Pull-based (Consumers poll the queue)          | Push-based (Service pushes to subscribers)                                         | Push-based (Broker pushes to consumers)              |
+| Message Retention  | Stored up to 14 days (4 days default)          | None (Delivered immediately; lost if subscriber is down, unless archived via FIFO) | Configurable (Stored until consumed or expired)      |
+| Protocols          | Proprietary AWS API (HTTP/HTTPS, AWS SDK)      | Proprietary AWS API (HTTP/S, Email, SMS, Lambda, SQS)                              | Industry-standard (AMQP, MQTT, OpenWire, STOMP, JMS) |
+| Infrastructure     | Fully serverless (Pay per request)             | Fully serverless (Pay per request)                                                 | Instance-based (Pay for broker instances & storage)  |
+| Message Ordering   | Best-effort (Standard) or strict (FIFO queues) | Best-effort (Standard) or strict (FIFO topics)                                     | Guaranteed ordering within queues                    |
+
+---
