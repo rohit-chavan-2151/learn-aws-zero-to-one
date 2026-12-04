@@ -39,7 +39,33 @@ _**Amazon RDS application architecture**_ : The following image shows a typical 
   - RDS DB instances : The EC2 application servers interact with RDS DB instances. The DB instances reside in private subnets within different Availability Zones (AZs) within the same Virtual Private Cloud (VPC). Because the subnets are private, no requests from the internet are permitted.
   - The primary DB instance replicates to another DB instance, called a read replica. Both DB instances are in private subnets within the VPC, which means that internet users can't access them directly.
 
-  > DB engines : A DB engine is the specific relational database software that runs on your DB instance. Amazon RDS supports the following database engines - IBM Db2, MariaDB, MIcrosoft SQL server, MySQL, Oracle Database, PostgresSQL
+- **DB engines** : A DB engine is the specific relational database software that runs on your DB instance. Amazon RDS supports the following database engines - IBM Db2, MariaDB, MIcrosoft SQL server, MySQL, Oracle Database, PostgresSQL
+
+Amazon RDS supports several widely-used relational database engines, each suited to specific use cases and application requirements.
+
+- _MySQL_ :
+  - When to choose : Best for for web-based applications, content management systems, and workloads that require simple transactional operations. Its broad compatibility with frameworks and tools makes it an ideal choice for general-purpose use cases.
+  - Key features : Read replicas, point-in-time recovery, multiple storage engines.
+
+- _PostgreSQL_ :
+  - When to choose : Ideal for applications that require advanced features like support for JSON, geospatial data, or complex queries. It's also well-suited for data analysis and custom application development.
+  - Key features : Extensibility with custom modules, high availability, advanced indexing options.
+
+- _Oracle_ :
+  - When to choose : Designed for enterprise-grade workloads that require high performance, advanced analytics, or extensive transactional capabilities. Common in financial services and large-scale Enterprise Resource Planning (ERP) systems.
+  - Key features : Advanced security, analytics capabilities, and database partitioning.
+
+- _SQL Server_ :
+  - When to choose : Best suited for organizations that use the Microsoft ecosystem or developing applications with tight integration to Windows-based services. Common in Business Intelligence (BI) workloads and reporting solutions.
+  - Key features : Built-in analytics, data compression, and high availability options.
+
+- _MariaDB_ :
+  - When to choose : An open-source alternative to MySQL, MariaDB is ideal if you need enterprise-grade performance and features with community-driven development.
+  - Key features : Dynamic thread pooling, enhanced replication, and compatibility with MySQL.
+
+- _IBM Db2_ :
+  - When to choose : Preferred for mission-critical applications that require advanced analytics, data integrity, and scalability. Common in industries such as finance and healthcare.
+  - Key features : Advanced compression, scalability, and high availability.
 
 ---
 
