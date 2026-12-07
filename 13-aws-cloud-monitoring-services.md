@@ -386,3 +386,46 @@ To specify which events to send to a target, you create an event pattern. An eve
   ![AWSEventPatternsForPipes](https://docs.aws.amazon.com/images/eventbridge/latest/userguide/images/event-pattern-pipes_eventbridge_architecture.svg)
 
 ---
+
+#### AWS CloudTrail
+
+AWS CloudTrail is an AWS service that helps you enable operational and risk auditing, governance, and compliance of your AWS account. Actions taken by a user, role, or an AWS service are recorded as events in CloudTrail. Events include actions taken in the AWS Management Console, AWS Command Line Interface, and AWS SDKs and APIs.
+
+- CloudTrail provides three ways to record events :
+  - _Event history_ – The Event history provides a viewable, searchable, downloadable, and immutable record of the past 90 days of management events in an AWS Region. You can search events by filtering on a single attribute. You automatically have access to the Event history when you create your account. There are no CloudTrail charges for viewing the Event history.
+  - _CloudTrail Lake_ – AWS CloudTrail Lake is a managed data lake for capturing, storing, accessing, and analyzing user and API activity on AWS for audit and security purposes. CloudTrail Lake converts existing events in row-based JSON format to Apache ORC format.
+    - ORC is a columnar storage format that is optimized for fast retrieval of data. Events are aggregated into event data stores, which are immutable collections of events based on criteria that you select by applying advanced event selectors. You can keep the event data in an event data store for up to 3,653 days (about 10 years) if you choose the One-year extendable retention pricing option, or up to 2,557 days (about 7 years) if you choose the Seven-year retention pricing option.
+    - You can create an event data store for a single AWS account or for multiple AWS accounts by using AWS Organizations. You can import any existing CloudTrail logs from your S3 buckets into an existing or new event data store. You can also visualize top CloudTrail event trends with Lake dashboards.
+  - _Trails_ – Trails capture a record of AWS activities, delivering and storing these events in an Amazon S3 bucket, with optional delivery to CloudWatch Logs and Amazon EventBridge. You can input these events into your security monitoring solutions. You can also use your own third-party solutions or solutions such as Amazon Athena to search and analyze your CloudTrail logs. You can create trails for a single AWS account or for multiple AWS accounts by using AWS Organizations.
+
+---
+
+#### AWS Health Dashboard
+
+The AWS Health Dashboard shows the current and historical operational status of AWS services across regions, along with personalized alerts and scheduled maintenance for your AWS account or organization.
+
+AWS Health is the authoritative data source for events and changes affecting your AWS cloud resources. Through a centralized view across your organization, AWS Health integrates with 200+ AWS services to aggregate important information in a timely manner. AWS Health notifies you about service events, planned changes, and other account matters to help you manage your resources and take actions where necessary.
+
+- The CID Health Events Dashboard uses data collected from AWS Health Organizational View API and creates a variety of visualizations for your past, current, and upcoming AWS Health events. The dashboard’s charts allow you to analyze individual or multiple events to raise awareness and facilitate your operational planning. Some of the features of this dashboard include :-
+  - Drill down from summary views to granular details - See the most impactful events and drill down to lists of affected resources
+  - Deprecating versions tracking - Analyze and plan for deprecating versions of different AWS services, such as RDS and Lambda
+  - Upcoming event timeline - See the scope and dates of future events to facilitate operational planning
+  - Consolidation - Centralized view of all accounts in an organization or across multiple payer accounts
+
+- Some key features :
+  - _Service health_ : Displays global or regional operational status and incident history for AWS services.
+  - _Account health (Personal Health Dashboard)_ : Highlights events, affected resources, and remediation steps specific to your AWS account.
+  - _Organizational view_ : Aggregates health events across accounts managed in AWS Organizations.
+
+**Architecture of AWS Health Dashboard**
+
+![AWSHealthDashboard](https://docs.aws.amazon.com/images/guidance/latest/cloud-intelligence-dashboards/images/aws-health-archi.png)
+
+- The Data Collection Stack provides an Amazon Lambda function that assumes a role in one or multiple Management accounts to retrieve daily the AWS Health Data and store it on Amazon S3. The Lambda only pulls data that has been updated since the last retrieval. The stack also provides AWS Glue Tables to query collected data.
+- Cloud Intelligence Dashboards provide Amazon Athena views for querying data directly from the S3 bucket using an AWS Glue tables and Amazon Quick Sight Datasets and Dashboards, allowing Operations Teams to access AWS Health data. Access can be secured through AWS IAM, IIC (SSO), and optional Row Level Security.
+
+**Demo Dashboard**
+
+![DemoDashboard](https://docs.aws.amazon.com/images/guidance/latest/cloud-intelligence-dashboards/images/he_dashboard.png)
+
+---
