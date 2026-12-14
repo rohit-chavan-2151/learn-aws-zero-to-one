@@ -191,3 +191,111 @@ You manage Network Firewall firewalls with the following central components.
 - _VPC endpoint association_ – Implements a firewall's protections in additional firewall endpoints.
 
 ---
+
+### AWS Key Management Service
+
+AWS Key Management Service (AWS KMS) is an AWS managed service that makes it easy for you to create and control the keys used to encrypt and sign your data. The AWS KMS keys that you create in AWS KMS are protected by FIPS 140-3 Security Level 3 validated hardware security modules (HSM)
+
+When you encrypt data, you need to protect your encryption key. If you encrypt your key, you need to protect its encryption key. Eventually, you must protect the highest level encryption key (known as a root key) in the hierarchy that protects your data. That's where AWS KMS comes in. AWS KMS protects your root keys. KMS keys are created, managed, used, and deleted entirely within AWS KMS. They never leave the service unencrypted. To use or manage your KMS keys, you call AWS KMS.
+
+![KMSKey](https://docs.aws.amazon.com/images/kms/latest/developerguide/images/key-hierarchy-kms-key.png)
+
+AWS Key Management Service (AWS KMS) provides a web interface to generate and manage cryptographic keys and operates as a cryptographic service provider for protecting data. AWS KMS offers traditional key management services integrated with AWS services to provide a consistent view of customers’ keys across AWS, with centralized management and auditing.
+
+- AWS KMS includes a web interface through the AWS Management Console, command line interface, and RESTful API operations to request cryptographic operations of a distributed fleet of FIPS 140-3 validated hardware security modules (HSMs).
+- The AWS KMS HSM is a multichip standalone hardware cryptographic appliance designed to provide dedicated cryptographic functions to meet the security and scalability requirements of AWS KMS.
+- You can establish your own HSM-based cryptographic hierarchy under keys that you manage as AWS KMS keys. These keys are made available only on the HSMs and only in memory for the necessary time needed to process your cryptographic request.
+- You can create multiple KMS keys, each represented by its key ID. Only under AWS IAM roles and accounts administered by each customer can customer managed KMS keys be created, deleted, or used to encrypt, decrypt, sign, or verify data.
+- You can define access controls on who can manage and/or use KMS keys by creating a policy that is attached to the key. Such policies allow you to define application-specific uses for your keys for each API operation.
+
+In addition, most AWS services support encryption of data at rest using KMS keys. This capability allows customers to control how and when AWS services can access encrypted data by controlling how and when KMS keys can be accessed.
+
+![EncryptionInKMS](https://docs.aws.amazon.com/images/kms/latest/developerguide/images/kms-key-architecture-updated.png)
+
+- AWS KMS is a tiered service consisting of web-facing AWS KMS hosts and a tier of HSMs. The grouping of these tiered hosts forms the AWS KMS stack.
+- All requests to AWS KMS must be made over the Transport Layer Security protocol (TLS) and terminate on an AWS KMS host.
+- AWS KMS hosts only allow TLS with a ciphersuite that provides perfect forward secrecy.
+- AWS KMS authenticates and authorizes your requests using the same credential and policy mechanisms of AWS Identity and Access Management (IAM) that are available for all other AWS API operations.
+
+**AWS KMS design goals** : AWS KMS is designed to meet the following requirements -
+
+- _Durability_ : The durability of cryptographic keys is designed to equal that of the highest durability services in AWS. A single cryptographic key can encrypt large volumes of your data that has accumulated over a long time.
+- _Trustworthy_ : Use of keys is protected by access control policies that you define and manage. There is no mechanism to export plaintext KMS keys. The confidentiality of your cryptographic keys is crucial. Multiple Amazon employees with role-specific access to quorum-based access controls are required to perform administrative actions on the HSMs.
+- _Low-latency and high throughput_ : AWS KMS provides cryptographic operations at latency and throughput levels suitable for use by other services in AWS.
+- _Independent Regions_ : AWS provides independent Regions for customers who need to restrict data access in different Regions. Key usage can be isolated within an AWS Region.
+- _Secure source of random numbers_ : Because strong cryptography depends on truly unpredictable random number generation, AWS KMS provides a high-quality and validated source of random numbers.
+- _Audit_ : AWS KMS records the use and management of cryptographic keys in AWS CloudTrail logs. You can use AWS CloudTrail logs to inspect use of your cryptographic keys, including the use of keys by AWS services on your behalf.
+
+To achieve these goals, the AWS KMS system includes a set of AWS KMS operators and service host operators (collectively, “operators”) that administer “domains.” A domain is a Regionally defined set of AWS KMS servers, HSMs, and operators. Each AWS KMS operator has a hardware token that contains a private and public key pair that is used to authenticate its actions. The HSMs have an additional private and public key pair to establish encryption keys that protect HSM state synchronization.
+
+**AWS KMS keys** : The KMS keys that you create and manage for use in your own cryptographic applications are of a type known as customer managed keys. Customer managed keys can also be used in conjunction with AWS services that use KMS keys to encrypt the data the service stores on your behalf. Customer managed keys are recommended for customers who want full control over the lifecycle and usage of their keys. There is a monthly cost to have a customer managed key in your account.
+
+There are cases where a customer might want an AWS service to encrypt their data, but they don’t want the overhead of managing keys and don’t want to pay for a key. An AWS managed key is a KMS key that exists in your account, but can only be used under certain circumstances. Specifically, it can only be used in the context of the AWS service you’re operating in and it can only be used by principals within the account that the key exists. You cannot manage anything about the lifecycle or permissions of these keys.
+
+- Think of an AWS managed key that is scoped down for use only by users in your account for resources in your account. You cannot share resources encrypted under an AWS managed key with other accounts. While an AWS managed key is free to exist in your account, you are charged for any use of this key type by the AWS service that is assigned to the key.
+
+An AWS owned key is a KMS key that is in an account managed by the AWS service, so the service operators have the ability to manage its lifecycle and usage permissions. By using AWS owned keys, AWS services can transparently encrypt your data and allow for easy cross-account or cross-region sharing of data without you needing to worry about key permissions.
+
+- Use AWS owned keys for encryption-by-default workloads that provide easier, more automated data protection. Because these keys are owned and managed by AWS, you are not charged for their existence or their usage, you cannot change their policies, you cannot audit activities on these keys, and you cannot delete them.
+- Use customer managed keys when control is important, but use AWS owned keys when convenience is most important.
+
+**Customer managed keys** : The KMS keys that you create are customer managed keys. Customer managed keys are KMS keys in your AWS account that you create, own, and manage. You have full control over these KMS keys, including establishing and maintaining their key policies, IAM policies, and grants, enabling and disabling them, rotating their cryptographic material, adding tags, creating aliases that refer to the KMS keys, and scheduling the KMS keys for deletion.
+
+**AWS managed keys** : AWS managed keys are KMS keys in your account that are created, managed, and used on your behalf by an AWS service integrated with AWS KMS. Some AWS services let you choose an AWS managed key or a customer managed key to protect your resources in that service. In general, unless you are required to control the encryption key that protects your resources, an AWS managed key is a good choice. You don't have to create or maintain the key or its key policy, and there's never a monthly fee for an AWS managed key.
+
+- You have permission to view the AWS managed keys in your account, view their key policies, and audit their use in AWS CloudTrail logs. However, you cannot change any properties of AWS managed keys, rotate them, change their key policies, or schedule them for deletion. And, you cannot use AWS managed keys in cryptographic operations directly; the service that creates them uses them on your behalf.
+
+**AWS owned keys** : AWS owned keys are a collection of KMS keys that an AWS service owns and manages for use in multiple AWS accounts. Although AWS owned keys are not in your AWS account, an AWS service can use an AWS owned key to protect the resources in your account.
+
+- Some AWS services let you choose an AWS owned key or a customer managed key. In general, unless you are required to audit or control the encryption key that protects your resources, an AWS owned key is a good choice. AWS owned keys are completely free of charge (no monthly fees or usage fees), they do not count against the AWS KMS quotas for your account, and they're easy to use. You don't need to create or maintain the key or its key policy.
+
+---
+
+### AWS Certificates Manager
+
+AWS Certificate Manager (ACM) is an AWS service that provisions, manages, and renews public and private SSL/TLS certificates for encrypting traffic across AWS, hybrid, and multicloud workloads. It removes manual certificate renewals and works natively with AWS services like Elastic Load Balancing, Amazon CloudFront, and Amazon API Gateway
+
+AWS Certificate Manager (ACM) handles the complexity of creating, storing, and renewing public and private SSL/TLS X.509 certificates and keys that protect your AWS websites and applications. You can provide certificates for your integrated AWS services either by issuing them directly with ACM or by importing third-party certificates into the ACM management system.
+
+ACM certificates can secure singular domain names, multiple specific domain names, wildcard domains, or combinations of these. ACM wildcard certificates can protect an unlimited number of subdomains. You can also export both public certificates issued as exportable and certificates signed by AWS Private CA to use anywhere, including Amazon EC2 instances, containers, and on-premises hosts.
+
+**Key Capabilities of AWS Certificate Manager** :
+
+- _Public certificates at no extra cost_ : Issue free publicly trusted TLS certificates for single domains, multiple domains, or wildcards (\*.example.com).
+- _Private certificates_ : Issue internal certificates via AWS Private Certificate Authority (Private CA) for internal apps, devices, and hybrid setups (Private CA charges apply).
+- _Automated renewals_ : ACM automatically renews eligible public certificates when validated via DNS and attached to integrated AWS services.
+- _Import & export_ : Import third-party certificates (note: imported certificates do not auto-renew) or export eligible certificates for custom workloads.
+- _Centralized inventory_ : Track certificate status and expirations across AWS accounts and Regions.
+
+---
+
+### AWS Secrets Manager
+
+AWS Secrets Manager helps you manage, retrieve, and rotate database credentials, application credentials, OAuth tokens, API keys, and other secrets throughout their lifecycles. Many AWS services store and use secrets in Secrets Manager.
+
+Secrets Manager helps you improve your security posture, because you no longer need hard-coded credentials in application source code. Storing the credentials in Secrets Manager helps avoid possible compromise by anyone who can inspect your application or the components. You replace hard-coded credentials with a runtime call to the Secrets Manager service to retrieve credentials dynamically when you need them.
+
+With Secrets Manager, you can configure an automatic rotation schedule for your secrets. This enables you to replace long-term secrets with short-term ones, significantly reducing the risk of compromise. Since the credentials are no longer stored with the application, rotating credentials no longer requires updating your applications and deploying changes to application clients.
+
+**Key Features of Secrets Manager** :
+
+- _Runtime retrieval_ : Apps fetch secrets dynamically over TLS via API or SDK instead of reading plaintext config or .env files.
+- _Automatic rotation_ : Rotates credentials on a schedule or on demand, with built-in support for services like Amazon RDS, DocumentDB, and Redshift, plus custom rotation via AWS Lambda.
+- _Encryption & access control_ : Encrypts secrets at rest with AWS KMS (using the free aws/secretsmanager key or a Customer Managed Key) and restricts access with fine-grained IAM policies.
+- _Auditing & replication_ : Logs access and changes in AWS CloudTrail, triggers alerts via CloudWatch/EventBridge, and replicates secrets across AWS Regions.
+
+---
+
+### AWS Config
+
+AWS Config is a fully managed AWS service that tracks your resource inventory, records configuration changes over time, and checks whether your resources comply with desired settings. You can see how resources relate to one another and audit what a resource looked like at any point in time.
+
+**Key Features & Concepts** :
+
+- _Configuration Items (CIs)_ : Point-in-time snapshots of a resource's attributes, metadata, relationships, and related events whenever a change happens.
+- _Configuration Recorder_ : Captures changes for supported resources in a region (note that AWS Config is regional and only tracks changes after you enable it).
+- _Delivery Channel_ : Sends configuration history and snapshots to an Amazon S3 bucket and publishes change or compliance notifications to Amazon SNS.
+- _Config Rules & Conformance Packs_ : Evaluates resources against desired configurations—either individually via managed/custom rules or bundled together as conformance packs—and flags non-compliant items.
+- _Remediation & Aggregators_ : Lets you trigger automated or manual fixes for non-compliant resources, run SQL-like Advanced Queries, and roll up data across multiple accounts and regions using aggregators.
+
+---
