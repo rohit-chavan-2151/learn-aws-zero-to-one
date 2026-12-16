@@ -177,3 +177,40 @@ You can create the following types of budgets :-
 You can set up optional notifications that warn you if you exceed, or are forecasted to exceed, your budgeted amount for cost or usage budgets. Or if you fall below your target utilization and coverage for RI or Savings Plans budgets. You can have notifications sent to an Amazon SNS topic, to an email address, or to both.
 
 ---
+
+#### AWS Cost Anomaly Detection
+
+AWS Cost Anomaly Detection is a free machine learning feature in AWS Cost Management that spots unusual spending spikes and flags their root causes. Unlike static budget alerts, it learns your normal usage patterns—including weekly/monthly seasonality and natural growth—so you don't have to guess fixed thresholds for every service. AWS Cost Anomaly Detection is a feature that uses machine learning models to detect and alert on anomalous spend patterns in your deployed AWS services.
+
+Using AWS Cost Anomaly Detection includes the following benefits :
+
+- You receive alerts individually in aggregated reports either in an email message or an Amazon SNS topic.
+- For Amazon SNS topics, create an Amazon Q Developer in chat applications configuration that maps the Amazon SNS topic to a Slack channel or an Amazon Chime chat room.
+- You can evaluate your spend patterns using machine learning methods to minimize false positive alerts. For example, you can evaluate weekly or monthly seasonality and natural growth.
+- You can investigate the root causes of the anomaly, ranked by their dollar impact and split across four dimensions: AWS service, AWS account, Region, or usage type.
+- You can configure how to evaluate your costs. Choose whether you want to analyze all of your AWS services independently or analyze specific member accounts, cost allocation tags, or cost categories.
+
+After your billing data is processed, AWS Cost Anomaly Detection runs approximately three times a day in order to monitor for anomalies in your net unblended cost data (that is, net costs after all applicable discounts are calculated). You might experience a slight delay in receiving alerts. Cost Anomaly Detection uses data from Cost Explorer, which has a delay of up to 24 hours. As a result, it can take up to 24 hours to detect an anomaly after a usage occurs. If you create a new monitor, it can take 24 hours to begin detecting new anomalies. For a new service subscription, 10 days of historical service usage data is needed before anomalies can be detected for that service.
+
+**How It Works** :
+
+- _Cost Monitors_ : Define what spend to watch. AWS managed monitors automatically track top values (up to 5,000) across dimensions like AWS services, linked accounts, cost allocation tags, or cost categories, while customer-managed monitors let you group up to 10 values together (excluding AWS services).
+- _Root Cause Analysis_ : Ranks cost spikes by dollar impact across AWS services, accounts, Regions, and usage types so you can see what drove the increase.
+- _Alert Subscriptions_ : Send individual alerts via Amazon SNS (which can route to Slack, Microsoft Teams, or Amazon Chime) or daily/weekly summaries via email, filtered by a dollar impact threshold.
+
+![AWSCostAnomalyDetection](https://d2908q01vomqb2.cloudfront.net/972a67c48192728a34979d9a35164c1295401b71/2023/09/12/Picture-1.jpg)
+
+---
+
+#### AWS Service Quotas
+
+AWS service quotas (formerly called limits) cap how many resources, operations, or API requests your account can use per AWS Region—or globally for account-level quotas. You can view them, track utilization, and request increases for adjustable quotas in the AWS Service Quotas console, via the AWS CLI, or through AWS Support.
+
+**Key Concepts** :
+
+- _Default vs. applied quotas_ : Default values are AWS's baseline; applied values reflect approved increases (overrides). New or low-activity accounts can start below defaults.
+- _Regional vs. global_ : Most quotas are per Region, while global quotas apply account-wide and must be requested from us-east-1 (in the standard AWS partition).
+- _Adjustable vs. hard limits_ : Only some quotas can be raised; others are fixed.
+- _Automatic Management_ : Available at no extra cost in commercial Regions, it monitors usage (80% and 95% thresholds), sends alerts, and can adjust supported resource quotas automatically.
+
+For all the quotas for AWS services, refer the following page : [AWS Service Endpoints and Quotas](https://docs.aws.amazon.com/general/latest/gr/aws-service-information.html)
