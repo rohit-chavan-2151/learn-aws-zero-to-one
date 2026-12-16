@@ -1,0 +1,71 @@
+### AWS Organizations
+
+AWS Organizations is a free account-management and governance service that lets you centrally manage and govern multiple AWS accounts from one place. It helps you group accounts into hierarchies, enforce permission guardrails, and combine billing across your AWS environment
+
+AWS Organizations helps you centrally manage and govern your environment as you grow and scale your AWS resources. Using Organizations, you can create accounts and allocate resources, group accounts to organize your workflows, apply policies for governance, and simplify billing by using a single payment method for all of your accounts. Organizations is integrated with other AWS services so you can define central configurations, security mechanisms, audit requirements, and resource sharing across accounts in your organization.
+
+**Features for AWS Organizations** :
+
+- _Manage your AWS accounts_ : AWS accounts are natural boundaries for permission, security, costs, and workloads. Using a multi-account environment is a recommended best-practice when scaling your cloud environment. You can simplify account creation by programmatically creating new accounts using the AWS Command Line Interface (AWS CLI), SDKs, or APIs, and centrally provision recommended resources and permissions to those accounts with AWS CloudFormation StackSets.
+- _Define and manage your organization_ : As you create new accounts, you can group them into organizational units (OUs), or groups of accounts that serve a single application or service. Apply tag policies to classify or track resources in your organization, and provide attribute-based access control for users or applications. In addition, you can delegate responsibility for supported AWS services to accounts so users can manage them on behalf of your organization.
+- _Secure and monitor your accounts_ : You can centrally provide tools and access for your security team to manage security needs on behalf of the organization. For example, you can provide read-only security access across accounts, detect and mitigate threats with Amazon GuardDuty, review unintended access to resources with IAM Access Analyzer, and secure sensitive data with Amazon Macie.
+- _Control access and permissions_ : Set up AWS IAM Identity Center to provide access to AWS accounts and resources using your active directory, and customize permissions based on separate job roles. You can also apply organization policies to users, accounts, or OUs. For example, service control policies (SCPs) enable you to control access to AWS resources, services, and Regions within your organization. Resource control policies (RCPs) enable you to centrally prevent the unintended use of your AWS resources. Chat applications policies enable you to control access to your organization's accounts from chat applications such as Slack and Microsoft Teams.
+- _Share resources across accounts_ : You can share AWS resources within your organization using AWS Resource Access Manager (AWS RAM). For example, you can create your Amazon Virtual Private Cloud (Amazon VPC) subnets once and share them across your organization. You can also centrally agree to software licenses with AWS License Manager, and share a catalog of IT services and custom products across accounts with AWS Service Catalog.
+- _Audit your environment for compliance_ : You can activate AWS CloudTrail across accounts, which creates a log of all activity in your cloud environment that cannot be turned off or modified by member accounts. In addition, you can set policies to enforce backups on your specified cadence with AWS Backup, or define recommended configuration settings for resources across accounts and AWS Regions with AWS Config.
+- _Centrally manage billing and costs_ : Organizations provides you with a single consolidated bill. In addition, you can view usage from resources across accounts and track costs using AWS Cost Explorer, and optimize your usage of compute resources using AWS Compute Optimizer.
+
+The following diagram shows an organization that consists of five accounts that are organized into four organizational units (OUs) under the root. The organization also has several policies that are attached to some of the OUs or directly to accounts.
+
+![AWSOrganizations](https://docs.aws.amazon.com/images/organizations/latest/userguide/images/AccountOuDiagram.png)
+
+**Available feature sets** :
+
+- _All features (Recommended)_ : All features is the default feature set that is available to AWS Organizations. You can set central policies and configuration requirements for an entire organization, create custom permissions or capabilities within the organization, manage and organize your accounts under a single bill, and delegate responsibilities to other accounts on behalf of the organization. You can also use integrations with other AWS services to define central configurations, security mechanisms, audit requirements, and resource sharing across all member accounts in your organization. All features mode provides all the capabilities of consolidated billing along with the administrative capabilities.
+- _Consolidated billing_ : Consolidated billing is the feature set that provide shared billing functionality, but doesn't include the more advanced features of AWS Organizations. For example, you can't enable other AWS services to integrate with your organization to work across all of its accounts, or use policies to restrict what users and roles in different accounts can do.
+
+**Organization structure** :
+
+- _Organization_ : An organization is a collection of AWS accounts that you can manage centrally and organize into a hierarchical, tree-like structure with a root at the top and organizational units nested under the root. Each account can be directly in the root, or placed in one of the OUs in the hierarchy. Each organization consists of : A management account, Zero or more member accounts, Zero or more organizational units (OUs), Zero or more policies. An organization has the functionality that is determined by the feature set that you enable.
+- _Root_ : An administrative root (root) is contained in the management account and is the starting point for organizing your AWS accounts. The root is the top-most container in your organization’s hierarchy. Under this root, you can create organizational units (OUs) to logically group your accounts and organize these OUs into a hierarchy that best matches your needs.
+  - If you apply a declarative policy to the root, it applies to all organizational units (OUs) and accounts, including the management account for the organization.
+  - If you apply an authorization policy (for example, a service control policy (SCP)), to the root, it applies to all organizational units (OUs) and member accounts in the organization. It does not apply to the management account in the organization.
+  - You can have only one root. AWS Organizations automatically creates the root for you when you create an organization.
+- _Organizational unit (OU)_ : An organizational unit (OU) is a group of AWS accounts within an organization. An OU can also contain other OUs enabling you to create a hierarchy. For example, you can group all accounts that belong to the same department into a departmental OU. Similarly, you can group all accounts running security services into a security OU.
+  - OUs are useful when you need to apply the same controls to a subset of accounts in your organization. Nesting OUs enables smaller units of management. For example, you can create OUs for each workload, then create two nested OUs in each workload OU to divide production workloads from pre-production.
+  - These OUs inherit the policies from the parent OU in addition to any controls assigned directly to the team-level OU. Excluding the root and AWS accounts created in the lowest OUs, your hierarchy can be five levels deep.
+- _AWS account_ : An AWS account is a container for your AWS resources. You create and manage your AWS resources in an AWS account, and the AWS account provides administrative capabilities for access and billing.
+  - Using multiple AWS accounts is a best practice for scaling your environment, as it provides a billing boundary for costs, isolates resources for security, gives flexibility or individuals and teams, in addition to being adaptable for new processes.
+  - There are two types of accounts in an organization: a single account that is designated as the management account and one or more member accounts.
+  - _Management account_ : A management account is the AWS account you use to create your organization. From the management account, you can do the following :-
+    - Create other accounts in your organization
+    - Invite and manage invitations for other accounts to join your organization
+    - Designate delegated administrator accounts
+    - Remove accounts from your organization
+    - Attach policies to entities such as roots, organizational units (OUs), or accounts within your organization
+    - Enable integration with supported AWS services to provide service functionality across all of the accounts in the organization.
+  - The management account is the ultimate owner of the organization, having final control over security, infrastructure, and finance policies. This account has the role of a payer account and is responsible for paying all charges accrued by the accounts in its organization.
+  - You cannot change which account in your organization is the management account. The management account does not have to be directly under the root, it can be placed anywhere in the organization.
+  - _Member account_ : A member account is an AWS account, other than the management account, that is part of an organization. From the management account, you can create member accounts in the organization and invite existing accounts to join the organization. You also can apply policies to member accounts. Creating member accounts and inviting existing accounts to join the organization can be done only from the management account, not from a delegated administrator account.
+    - A member account can belong to only one organization at a time. You can designate member accounts to be delegated administrator accounts.
+- _Delegated administrator_ : We recommend that you use the management account and its users and roles only for tasks that must be performed by that account. We recommend that you store your AWS resources in other member accounts in the organization and keep them out of the management account. This is because security features like Organizations service control policies (SCPs) do not restrict any users or roles in the management account. Separating your resources from your management account can also help you understand the charges on your invoices. From the organization's management account, you can designate one or more member accounts as a delegated administrator account to help you implement this recommendation. There are two types of delegated administrators :-
+  - _Delegated administrator for Organizations_ : From these accounts, you can manage organization policies and attach policies to entities (roots, OUs, or accounts) within the organization. The management account can control delegation permissions at granular levels.
+  - _Delegated administrator for an AWS service_ : From these accounts, you can manage AWS services that integrate with Organizations. The management account can register different member accounts as delegated administrators for different services as needed. These accounts have administrative permissions for a specific service, as well as permissions for Organizations read-only actions.
+
+**Invitations and handshakes** :
+
+- _Invitation_ : An invitation is a request made by the management account of an organization to another account. For example, the process of asking a standalone account to join an organization is an invitation.
+  - Invitations are implemented as handshakes. You might not see handshakes when you work in the AWS Organizations console. But if you use the AWS CLI or AWS Organizations API, you must work directly with handshakes.
+- _Handshake_ : A handshake is the secure exchange of information between two AWS accounts: a sender and a recipient.
+
+**Organization policies** : A policy is a "document" with one or more statements that define the controls that you want to apply to a group of AWS accounts. AWS Organizations supports authorization policies and declarative policies.
+
+- _Authorization policies_ : Authorization policies help you to centrally manage the security of AWS accounts across an organization.
+  - _Service control policy (SCP)_ : A service control policy is a type of policy that offers central control over the maximum available permissions for IAM users and IAM roles in an organization.
+    - This means that SCPs specify principal-centric controls. SCPs create a permissions guardrail, or set limits on the maximum permissions available to principals in your member accounts. You use an SCP when you want to centrally enforce consistent access controls on principals in your organization.
+    - This can include specifying which services your IAM users and IAM roles can access, which resources they can access, or the conditions under which they can make requests (for example, from specific regions or networks).
+  - _Resource control policy (RCP)_ : A resource control policy is a type of policy that offers central control over the maximum available permissions for resources in an organization.
+    - This means that RCPs specify resource-centric controls. RCPs create a permissions guardrail, or set limits, on the maximum permissions available for resources in your member accounts. Use an RCP when you want to centrally enforce consistent access controls across resources in your organization.
+    - This can include restricting access to your resources so that they can only be accessed by identities that belong to your organization, or specifying the conditions under which identities external to your organization can access your resources.
+- _Declarative policies_ : Declarative policies help you centrally configure and manage AWS services and their features across an organization.
+
+---
