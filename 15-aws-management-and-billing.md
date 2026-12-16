@@ -69,3 +69,111 @@ The following diagram shows an organization that consists of five accounts that 
 - _Declarative policies_ : Declarative policies help you centrally configure and manage AWS services and their features across an organization.
 
 ---
+
+### AWS Resource Access Manager
+
+AWS Resource Access Manager (AWS RAM) lets you securely share supported AWS resources across AWS accounts, within an AWS Organization or organizational units (OUs), and with specific IAM roles or users. It is free to use—you only pay for the underlying AWS resources you share.
+
+AWS Resource Access Manager (AWS RAM) helps you securely share your resources across AWS accounts, within your organization or organizational units (OUs), and with AWS Identity and Access Management (IAM) roles and users for supported resource types.
+
+If you have multiple AWS accounts, you can create a resource once and use AWS RAM to make that resource usable by those other accounts. If your account is managed by AWS Organizations, you can share resources with all the other accounts in the organization or only those accounts contained by one or more specified organizational units (OUs). You can also share with specific AWS accounts by account ID, regardless of whether the account is part of an organization
+
+**Benefits of AWS RAM** : It offers the following benefits :-
+
+- _Reduces your operational overhead_ – Create a resource once, and then use AWS RAM to share that resource with other accounts. This eliminates the need to provision duplicate resources in every account, which reduces operational overhead. Within the account that owns the resource, AWS RAM simplifies granting access to every role and user in that account without having to use identity-based permission policies.
+- _Provides security and consistency_ – Simplify security management for your shared resources by using a single set of policies and permissions. If you were to instead create duplicate resources in all your separate accounts, you would have the task of implementing identical policies and permissions, and then have to keep them identical across all those accounts. Instead, all users of an AWS RAM resource share are managed by a single set of policies and permissions. AWS RAM offers a consistent experience for sharing different types of AWS resources.
+- _Provides visibility and auditability_ – View the usage details for your shared resources through the integration of AWS RAM with Amazon CloudWatch and AWS CloudTrail. AWS RAM provides comprehensive visibility into shared resources and accounts.
+
+**Cross-account access with resource-based policies** : You can share some types of AWS resources with other AWS accounts by attaching a resource-based policy that identifies AWS Identity and Access Management (IAM) principals (IAM roles and users) outside of your AWS account. However, sharing a resource by attaching a policy doesn't take advantage of the additional benefits that AWS RAM provides. By using AWS RAM you get the following features :-
+
+- You can share with an organization or an organizational unit (OU) without having to enumerate every one of the AWS account IDs.
+- Users can see the resources shared with them directly in the originating AWS service console and API operations as if those resources were directly in the user's account. For example, if you use AWS RAM to share an Amazon VPC subnet with another account, users in that account can see the subnet in the Amazon VPC console and in the results of Amazon VPC API operations performed in that account. Resources shared by attaching a resource-based policy aren't visible this way; instead, you have to discover and explicitly refer to the resource by its Amazon Resource Name (ARN).
+- The owners of a resource can see which principals have access to each individual resource that they have shared.
+- If you share resources with an account that isn't part of your organization, then AWS RAM initiates an invitation process. The recipient must accept the invitation before that principal can access the shared resources. After you turn on the ability to share within your organization, sharing with accounts in the organization doesn't require invitations.
+
+**How resource sharing works** : When you share a resource in the owning account with another AWS account, the consuming account, you are granting access for principals in the consuming account to the shared resource. Any policies and permissions that apply to roles and users in the consuming account also apply to the shared resource. The resources in the share look like they're native resources in the AWS accounts you shared them with.
+
+---
+
+### Billing and Costing Tools
+
+#### 1. Estimating costs in the cloud
+
+**AWS Pricing Calculator** : AWS Pricing Calculator is a free web-based planning tool that you can use to create cost estimates for using AWS services. You can use AWS Pricing Calculator for the following use cases - Model your solutions before building them, Explore AWS service price points, Review the calculations behind your estimates, Plan your AWS spend, Find cost saving opportunities.
+
+AWS Pricing Calculator is a free tool to use. It provides an estimate of your AWS fees and charges, but the estimate doesn't include any taxes that might apply. AWS Pricing Calculator provides pricing details for only the information you enter. If the prices on the marketing pages are different from the prices on AWS Pricing Calculator, AWS uses the prices from the marketing pages when generating your estimates.
+
+**Features of AWS Pricing Calculator** : With AWS Pricing Calculator, you can do the following tasks :-
+
+- _View transparent prices_ – View the calculations behind the estimated prices for your service configurations. You can view price estimates by service or by groups of services to analyze your architecture costs.
+- _Use groups for hierarchical estimates_ – Sort your estimates into groups to align with your architecture for clear service cost analysis.
+- _Save your estimates_ – Save the link to each estimate to share or revisit at a later time. Estimates are saved to the AWS public servers.
+- _Export your estimates_ – Export your estimates in CSV or PDF format to share locally with your stakeholders.
+
+AWS provides two separate Pricing Calculator experiences: the in-console AWS Pricing Calculator and the public Pricing Calculator website. One of the main differences between the in-console version and the public version is that the public version doesn't require you to create an AWS account. The in-console Pricing Calculator is a feature of the AWS Billing and Cost Management service in the AWS console and has its own set of APIs, so it requires you to create an AWS account.
+
+- The in-console AWS Pricing Calculator has more advanced features that allow you to do the following :-
+  - Model your future usage changes by importing your existing usage. This eliminates the need to manually input historical usage data.
+  - Model purchase commitment changes such as Savings Plans and Reserved Instances. Analyze the cost impact of changes to your existing commitments or adding new commitments.
+  - You can use both public On-Demand rates and after discount rates. This gives you a realistic estimate based on your existing usage tier.
+  - You can generate cost estimates for specific applications or workloads that you model. Alternatively, you can generate cost estimates for your consolidated billing family which takes into account your modeled usage and commitments. This automatically layers your existing usage and active commitments.
+
+- The in-console Pricing Calculator consists of two main estimate types :-
+  - _Workload estimate_ : Allows you to estimate the cost of specific workloads, applications, resources, and architectural changes.
+    - This type of estimate is available to all account types (standalone, management, and member accounts).
+    - Management accounts can configure the effective rate type that is available for use by their member accounts. The rate types available are Before discounts, After discounts, and After discounts and purchase commitments.
+    - Workload estimates are available immediately upon running the estimate.
+  - _Bill estimate_ : Allows you to estimate the cost of applying any modeled usage and commitment changes to your entire consolidated bill across your AWS organization.
+    - This type of estimate is only available to management or standalone account users.
+    - The bill estimate automatically includes your last month's consolidated billing usage. It also includes your existing commitments like Savings Plans and Reserved Instances.
+    - You can model new usage changes as well as modifications to your existing commitments without affecting your current commitments. For example, you can add new usage, make a change to existing usage, and remove an existing commitment to see how these configurations affect costs without affecting your bill.
+
+#### 2. Tracking costs in the cloud
+
+**AWS Billing and Cost Management** : The AWS Billing and Cost Management console gives you a centralized view of your spending, invoices, budgets, and cost trends across AWS services and regions. You can open it directly from the AWS Billing Console or sign in to the AWS Management Console and search for Billing and Cost Management
+
+**AWS Cost Allocation Tags** : AWS cost allocation tags are key-value labels applied to AWS resources (or accounts) that you explicitly activate in Billing and Cost Management so they appear in cost reports, budgets, and analytics. Unlike ordinary resource tags used purely for operations or access control, cost allocation tags power showback and chargeback breakdowns across teams, projects, or environments
+
+**AWS Cost and Usage Reports** : AWS Cost and Usage Reports (AWS CUR) contains the most comprehensive set of cost and usage data available. You can use Cost and Usage Reports to publish your AWS billing reports to an Amazon Simple Storage Service (Amazon S3) bucket that you own. You can receive reports that break down your costs by the hour, day, or month, by product or product resource, or by tags that you define yourself. AWS updates the report in your bucket once a day in comma-separated value (CSV) format. You can view the reports using spreadsheet software such as Microsoft Excel or Apache OpenOffice Calc, or access them from an application using the Amazon S3 API.
+
+- AWS Cost and Usage Reports tracks your AWS usage and provides estimated charges associated with your account. Each report contains line items for each unique combination of AWS products, usage type, and operation that you use in your AWS account. You can customize the AWS Cost and Usage Reports to aggregate the information either by the hour, day, or month.
+
+**AWS Cost Explorer** : AWS Cost Explorer is a tool that enables you to view and analyze your costs and usage. You can explore your usage and costs using the main graph, the Cost Explorer cost and usage reports, or the Cost Explorer RI reports.
+
+- You can also ask questions about your costs using suggested prompts or the Ask question button to ask in your own words, and receive detailed insights in AWS assistant while Cost Explorer automatically updates its charts, tables, and report parameters including filters, groupings, and dates to reflect the analysis.
+- For a deeper dive, choose Analyze with AWS assistant on any cost report to receive comprehensive explanations covering your cost trends, top drivers, and anomalies based on your exact filters and time period. You can view data for up to the last 13 months, forecast how much you're likely to spend for the next 18 months, and get recommendations for what Reserved Instances to purchase.
+- You can use Cost Explorer to identify areas that need further inquiry and see trends that you can use to understand your costs.
+
+#### 3. Monitoring costs in Cloud
+
+**Billing Alarms** : An AWS billing alarm uses Amazon CloudWatch to monitor your estimated monthly charges in USD and notify you via Amazon SNS when spending crosses a set limit. You can monitor your estimated AWS charges by using Amazon CloudWatch. When you enable the monitoring of estimated charges for your AWS account, the estimated charges are calculated and sent several times daily to CloudWatch as metric data.
+
+- Billing metric data is stored in the US East (N. Virginia) Region and represents worldwide charges. This data includes the estimated charges for every service in AWS that you use, in addition to the estimated overall total of your AWS charges.
+- The alarm triggers when your account billing exceeds the threshold you specify. It triggers only when the current billing exceeds the threshold. It doesn't use projections based on your usage so far in the month.
+- If you create a billing alarm at a time when your charges have already exceeded the threshold, the alarm goes to the ALARM state immediately.
+
+**AWS Budgets** : AWS Budgets is an AWS cost management service that lets you set custom spending, usage, and commitment thresholds and get alerts—or trigger automated actions—when actual or forecasted costs cross your limits.
+
+You can use AWS Budgets to track and take action on your AWS costs and usage. You can use AWS Budgets to monitor your aggregate utilization and coverage metrics for your Reserved Instances (RIs) or Savings Plans. You can use AWS Budgets to enable simple-to-complex cost and usage tracking. Some examples include :-
+
+- Setting a monthly cost budget with a fixed target amount to track all costs associated with your account. You can choose to be alerted for both actual (after accruing) and forecasted (before accruing) spends.
+- Setting a monthly cost budget with a variable target amount, with each subsequent month growing the budget target by 5 percent. Then, you can configure your notifications for 80 percent of your budgeted amount and apply an action. For example, you could automatically apply a custom IAM policy that denies you the ability to provision additional resources within an account.
+- Setting a monthly usage budget with a fixed usage amount and forecasted notifications to help ensure that you are staying within the service limits for a specific service.
+- Setting a daily utilization or coverage budget to track your RI or Savings Plans. You can choose to be notified through email and Amazon SNS topics when your utilization drops below 80 percent for a given day.
+- Setting a custom period budget that aligns with your fiscal year, project duration, or grant period. For example, you can create a budget for April 15th, 2025 through July 15th, 2025 to track a three-month project.
+
+AWS Budgets information is updated up to three times a day. Updates typically occur 8–12 hours after the previous update. Budgets can track your blended, unblended, net unblended, amortized, and net amortized costs. Budgets can include or exclude charges such as discounts, refunds, support fees, and taxes. AI cost budgets are updated within minutes of usage.
+
+You can create the following types of budgets :-
+
+- _Cost budgets_ : Set spending limits for services and receive alerts when costs approach or exceed your defined threshold.
+- _Usage budgets_ : Establish usage limits for one or more services and get notified when usage approaches or exceeds your set threshold.
+- _RI utilization budgets_ : Define a utilization threshold for your RIs and receive alerts when usage falls below this level, helping you identify unused or under-utilized RIs.
+- _RI coverage budgets_ : Set a coverage threshold and get alerted when the percentage of your instance hours covered by RIs falls below this level, enabling you to monitor how much of your usage is reservation-covered.
+- _Savings Plans utilization budgets_ : Establish a utilization threshold for your Savings Plans and receive notifications when usage drops below this level, allowing you to identify unused or under-utilized Savings Plans.
+- _Savings Plans coverage budgets_ : Define a coverage threshold and get alerted when the percentage of your eligible usage covered by Savings Plans falls below this level, helping you track how much of your usage is covered by Savings Plans.
+- _AI cost budgets_ : Set spending limits for Amazon Bedrock, Kiro, and AWS Quick, get alerts within minutes of usage, and block new Amazon Bedrock requests at the limit
+
+You can set up optional notifications that warn you if you exceed, or are forecasted to exceed, your budgeted amount for cost or usage budgets. Or if you fall below your target utilization and coverage for RI or Savings Plans budgets. You can have notifications sent to an Amazon SNS topic, to an email address, or to both.
+
+---
