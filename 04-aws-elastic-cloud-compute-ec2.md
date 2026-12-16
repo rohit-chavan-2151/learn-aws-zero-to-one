@@ -260,6 +260,56 @@ An AWS security group acts as a stateful virtual firewall for your cloud resourc
 
 ---
 
+#### Placement groups for Amazon EC2 instances
+
+AWS EC2 Placement Groups are logical groupings of instances that let you influence how your instances are physically placed on underlying hardware within AWS data centers. Choosing the right strategy helps you optimize for ultra-low network latency or isolate hardware to prevent simultaneous failures.
+
+To meet the needs of your workload, you can launch a group of interdependent EC2 instances into a placement group to influence their placement. A group of interdependent EC2 instances is a set of virtual servers that rely on each other to work properly—either by exchanging heavy, low-latency traffic or by sharing fault-tolerance boundaries as part of one system. In AWS, you usually manage their physical layout together using EC2 placement groups so their hardware placement matches how they depend on one another.
+
+**How interdependent works in real time** :
+
+- _Tightly coupled compute_ : Worker nodes in high-performance computing (HPC) or simulations that constantly pass messages back and forth.
+- _Distributed data systems_ : Storage or database replicas (like HDFS or Cassandra nodes) that coordinate writes and need hardware failure isolation.
+- _Multi-tier or critical app nodes_ : Small sets of instances where losing two on the same rack would cause an outage.
+
+Depending on the type of workload, you can create a placement group using one of the following placement strategies :-
+
+- **Cluster placement groups** : A cluster placement group is a logical grouping of instances within a single Availability Zone. Instances are not isolated to a single rack. A cluster placement group can span peered virtual private networks (VPCs) in the same Region. Instances in the same cluster placement group enjoy a higher per-flow throughput limit for TCP/IP traffic and are placed in the same high-bisection bandwidth segment of the network. The following image shows instances that are placed into a cluster placement group :
+  - Cluster placement groups are recommended for applications that benefit from low network latency, high network throughput, or both. They are also recommended when the majority of the network traffic is between the instances in the group. To provide the lowest latency and the highest packet-per-second network performance for your placement group, choose an instance type that supports enhanced networking.
+  - _How it works_ : Packs instances physically close together—often on the same rack or server—inside a single Availability Zone (AZ).
+  - _Benefits_ : Delivers the lowest possible network latency and highest packets-per-second (PPS) throughput.
+  - _Trade-offs_ : Cannot span multiple AZs, creating a higher risk of simultaneous failure if the underlying rack or AZ experiences an outage.
+  - _Best for_ : High-Performance Computing (HPC), machine learning training, and tightly coupled node-to-node communication.
+
+- **Partition placement groups** : Partition placement groups help reduce the likelihood of correlated hardware failures for your application. When using partition placement groups, Amazon EC2 divides each group into logical segments called partitions. Amazon EC2 ensures that each partition within a placement group has its own set of racks.
+  - Each rack has its own network and power source. No two partitions within a placement group share the same racks, allowing you to isolate the impact of hardware failure within your application.
+  - The following image is a simple visual representation of a partition placement group in a single Availability Zone. It shows instances that are placed into a partition placement group with three partitions—Partition 1, Partition 2, and Partition 3. Each partition comprises multiple instances. The instances in a partition do not share racks with the instances in the other partitions, allowing you to contain the impact of a single hardware failure to only the associated partition.
+
+  - Partition placement groups can be used to deploy large distributed and replicated workloads, such as HDFS, HBase, and Cassandra, across distinct racks. When you launch instances into a partition placement group, Amazon EC2 tries to distribute the instances evenly across the number of partitions that you specify. You can also launch instances into a specific partition to have more control over where the instances are placed.
+  - A partition placement group can have partitions in multiple Availability Zones in the same Region. A partition placement group can have a maximum of seven partitions per Availability Zone. The number of instances that can be launched into a partition placement group is limited only by the limits of your account.
+  - _How it works_ : Divides your instances into logical segments called partitions. AWS ensures each partition sits on its own set of hardware racks with independent power and networking.
+  - _Benefits_ : Scales to hundreds of EC2 instances per group and can span multiple AZs. A hardware failure in one partition does not affect instances in other partitions.
+  - _Trade-offs_ : Supports a maximum of 7 partitions per Availability Zone.
+  - _Best for_ : Large distributed and replicated workloads that are topology-aware, such as Apache Kafka, Hadoop (HDFS), and Cassandra.
+
+- **Spread placement groups** : A spread placement group is a group of instances that are each placed on distinct hardware. Spread placement groups are recommended for applications that have a small number of critical instances that should be kept separate from each other. Launching instances in a spread placement group reduces the risk of simultaneous failures that might occur when instances share the same equipment. Spread placement groups provide access to distinct hardware, and are therefore suitable for mixing instance types or launching instances over time.
+  - The following image shows instances in a spread placement group in a multiple Availability Zones. Each instance is placed on a different rack, where each rack has its own network and power source.
+  - _How it works_ : Strictly places a small group of instances on completely distinct underlying hardware (separate racks, network switches, and power sources).
+  - _Benefits_ : Reduces the risk of simultaneous failures when instances share hardware. Can span multiple AZs within a region.
+  - _Trade-offs_ : Limited to a maximum of 7 running instances per AZ per placement group.
+  - _Best for_ : Small, mission-critical applications that require maximum isolation and high availability.
+
+  ![EC2PlacementGroups](https://miro.medium.com/0*naAV6WjdHzYuFc3-)
+
+| Feature          | Cluster                           | Spread                            | Partition                                         |
+| ---------------- | --------------------------------- | --------------------------------- | ------------------------------------------------- |
+| Primary Goal     | Low latency, high throughput      | Maximum hardware isolation        | Failure isolation at scale                        |
+| Multi-AZ Support | No (Single AZ only)               | Yes                               | Yes                                               |
+| Instance Limit   | No hard limit (capacity-bound)    | 7 running instances per AZ        | Hundreds of instances (up to 7 partitions per AZ) |
+| Cost             | Free (standard EC2 charges apply) | Free (standard EC2 charges apply) | Free (standard EC2 charges apply)                 |
+
+---
+
 #### EC2 Pricing Models
 
 Choosing an instance type is a separate decision from choosing how you pay for it.
