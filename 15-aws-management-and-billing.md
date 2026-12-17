@@ -214,3 +214,42 @@ AWS service quotas (formerly called limits) cap how many resources, operations, 
 - _Automatic Management_ : Available at no extra cost in commercial Regions, it monitors usage (80% and 95% thresholds), sends alerts, and can adjust supported resource quotas automatically.
 
 For all the quotas for AWS services, refer the following page : [AWS Service Endpoints and Quotas](https://docs.aws.amazon.com/general/latest/gr/aws-service-information.html)
+
+---
+
+### AWS Support Plans
+
+AWS offers four main support tiers—Basic Support, Business Support+, Enterprise Support, and Unified Operations—billed monthly (either a flat minimum or a percentage of gross AWS spend, whichever is greater).
+
+**Features of AWS Support Plans** : Basic Support offers assistance for account and billing questions and service quota increases. The other plans offer a number of technical support cases with pay-by-the-month pricing and no long-term contracts.
+
+- All AWS customers automatically have 24x7 access to these features of Basic Support :-
+  - One-on-one responses to account and billing questions
+  - Support forums
+  - Service health checks
+  - Documentation, technical papers, and best practice guides
+
+- Customers with a Business Support+ plan have access to these additional features :-
+  - Real time and contextual responses through generative AI.
+  - 24x7 phone, web, and chat access to Cloud Support Engineers.
+  - Less than 30 minutes human engagement for business critical system down cases.
+  - More than 500 checks with AWS Trusted Advisor.
+  - The AWS Support API to interact with Support Center and Trusted Advisor. You can use the AWS Support API to automate support case management and Trusted Advisor operations.
+  - Third-party software support – Help with Amazon Elastic Compute Cloud (Amazon EC2) instance operating systems and configuration. Also, help with the performance of the most popular third-party software components on AWS.
+  - Supports an unlimited number of support cases that can be opened by any user with permissions.
+
+- Customers with an Enterprise Support plan have all of the benefits available with the AWS Business Support+, plan plus the following additional benefits :-
+  - A designated Technical Account Manager (TAM).
+  - Up to 15 minute production-critical case response.
+  - Access to AWS Security Incident Response, a service that helps you quickly prepare for, respond to, and receive guidance to help recover from security incidents. This includes incidents like account takeovers, data breaches, and ransomware attacks.
+  - Strategic business reviews with AWS experts.
+  - Access to AWS Countdown event management. AWS Countdown provides specialized TAM-led support to help you succeed during critical business events.
+
+- Customers with an AWS Unified Operations plan have access to the following benefits :-
+  - Application architecture guidance – Consultative guidance on how services fit together to meet your specific use case, workload, or application.
+  - Infrastructure event management – Short-term engagement with AWS Support to get a deep understanding of your use case. After analysis, provide architectural and scaling guidance for an event.
+  - Designated AWS Technical Account Manager (TAM) and Domain Specialist Engineer (DSE) for your specific use cases and applications.
+  - One recurring subscription to AWS Countdown Premium.
+  - Critical workload reviews and personalized runbooks and operational procedures.
+
+---

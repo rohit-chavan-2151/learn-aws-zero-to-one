@@ -3,9 +3,9 @@
 Amazon Virtual Private Cloud (Amazon VPC) is a service that lets you launch AWS resources in a logically isolated virtual network that you define. This virtual network closely resembles a traditional network that you'd operate in your own data center, with the benefits of using the scalable infrastructure of AWS.
 It is a fundamental building block, allowing you to provision a logically isolated virtual network within the AWS cloud. By creating your own VPC, you gain full control over the networking environment, including the ability to define IP address ranges, subnets, routing tables, and connectivity options.
 
-<u>_**Features of VPC**_</u> :-
+<ins>_**Features of VPC**_</ins> :-
 
-1. <u>**CIDR**</u> : Classless Inter-Domain Routing (CIDR) is an IP address allocation method that improves data routing efficiency on the Internet. Every machine, server, and end-user device that connects to the internet can have a unique number, called an IP address, associated with it. Devices find and communicate with one another by using these IP addresses. Organizations use CIDR to allocate IP addresses flexibly and efficiently in their networks.
+1. **CIDR** : Classless Inter-Domain Routing (CIDR) is an IP address allocation method that improves data routing efficiency on the Internet. Every machine, server, and end-user device that connects to the internet can have a unique number, called an IP address, associated with it. Devices find and communicate with one another by using these IP addresses. Organizations use CIDR to allocate IP addresses flexibly and efficiently in their networks.
 
 - (CIDR) addresses use variable length subnet masking (VLSM) to alter the ratio between the network and host address bits in an IP address. A subnet mask is a set of identifiers that returns the network address’s value from the IP address by turning the host address into zeroes.
 - A VLSM sequence allows network administrators to break down an IP address space into subnets of various sizes. Each subnet can have a flexible host count and a limited number of IP addresses. A CIDR IP address appends a suffix value stating the number of network address prefix bits to a normal IP address.
@@ -22,7 +22,7 @@ It is a fundamental building block, allowing you to provision a logically isolat
   - An IPv4 CIDR block has an IPv4 address followed by a slash and a number from 0 to 32. For example, 10.0.0.0/16 represents 65,536 IPv4 addresses from 10.0.0.0 to 10.0.255.255.
   - An individual IPv6 address is 128 bits, with 8 segments of 4 hexadecimal digits. For example, 2001:0db8:85a3:0000:0000:8a2e:0370:7334. It is not necessary to include the leading zeros in a segment. You can also replace consecutive all-zero segments with double colons (::) one time in an address. Therefore, the example address can be compressed as 2001:db8:85a3::8a2e:370:7334.
 
-2. <u>**IP addressing**</u> : An IP address (Internet Protocol address) is a unique numerical label assigned to every device connected to a computer network that uses the Internet Protocol for communication, acting like a digital return address for sending and receiving data.
+2. **IP addressing** : An IP address (Internet Protocol address) is a unique numerical label assigned to every device connected to a computer network that uses the Internet Protocol for communication, acting like a digital return address for sending and receiving data.
 
 - An IP address has two parts :
   - The network address is a series of numerical digits pointing to the network's unique identifier
@@ -55,7 +55,7 @@ It is a fundamental building block, allowing you to provision a logically isolat
   - When you allocate an Elastic IP address from an IP address pool that you have brought to your AWS account, it does not count toward your Elastic IP address limits. By default, all AWS accounts have a quota of five (5) Elastic IP addresses per Region, because public (IPv4) internet addresses are a scarce public resource.
   - When you allocate the Elastic IP addresses, you can associate the Elastic IP addresses with a network border group. This is the location from which we advertise the CIDR block. Setting the network border group limits the CIDR block to this group. If you do not specify the network border group, we set the border group containing all of the Availability Zones in the Region (for example, us-west-2). An Elastic IP address is for use in a specific network border group only.
 
-3. <u>**Subnets**</u> : A subnet is a range of IP addresses in your VPC. A subnet must reside in a single Availability Zone. After you add subnets, you can deploy AWS resources in your VPC. Basically, it is a large network divided into smaller network for better security, network organization, high availability, network management, and traffic management.
+3. **Subnets** : A subnet is a range of IP addresses in your VPC. A subnet must reside in a single Availability Zone. After you add subnets, you can deploy AWS resources in your VPC. Basically, it is a large network divided into smaller network for better security, network organization, high availability, network management, and traffic management.
 
 The following diagram shows a VPC with subnets in two Availability Zones and an internet gateway. Each Availability Zone has a public subnet and a private subnet.
 
@@ -75,7 +75,7 @@ The following diagram shows a VPC with subnets in two Availability Zones and an 
   - VPN-only subnet - Traffic is routed to a Virtual Private Gateway for an AWS Site-to-Site VPN connection rather than the public internet.
   - Isolated subnet – The subnet has no routes to destinations outside its VPC. Resources in an isolated subnet can only access or be accessed by other resources in the same VPC.
 
-4. <u>**Routing**</u> : A route table serves as the traffic controller for your virtual private cloud (VPC). Each route table contains a set of rules, called routes, that determine where network traffic from your subnet or gateway is directed.
+4. **Routing** : A route table serves as the traffic controller for your virtual private cloud (VPC). Each route table contains a set of rules, called routes, that determine where network traffic from your subnet or gateway is directed.
 
 - When you create a VPC, we also create the main route table for the VPC. You can create additional route tables for your VPC, so that you have more granular control over the network paths for your VPC.
 - You can use route tables to specify which networks your VPC can communicate with, such as other VPCs or on-premises networks.
@@ -90,7 +90,7 @@ The following diagram shows a VPC with subnets in two Availability Zones and an 
 - Traffic is routed to targets based on its destination IP address. Route tables enable you to create complex networking architectures that include public subnets, private subnets, VPN-only subnets, and isolated subnets.
 - When multiple routes match a packet's IP address, AWS always uses the most specific match (longest prefix match). For example, traffic heading to 10.0.1.5 matches both 0.0.0.0/0 and 10.0.0.0/16, so AWS sends it to local instead of the internet.
 
-5. <u>**Gateway**</u> : You can connect your virtual private cloud (VPC) to other networks, such as other VPCs, the internet, or your on-premises network.
+5. **Gateway** : You can connect your virtual private cloud (VPC) to other networks, such as other VPCs, the internet, or your on-premises network.
 
 ![GatewaysToConnectToOtherNetwork](https://docs.aws.amazon.com/images/vpc/latest/userguide/images/connectivity-overview.png)
 
@@ -229,3 +229,31 @@ A network access control list (ACL) allows or denies specific inbound or outboun
   - Subnet-Wide Guardrail (DatabaseSubnet-NACL) : Even if an administrator accidentally opens a Security Group rule to 0.0.0.0/0 on a database instance, the NACL acts as a hard boundary restricting traffic to the application subnet CIDR :
     - Inbound Rule (#100) : ALLOW | Protocol TCP | Port 5432 | Source 10.0.2.0/24 (App Subnet CIDR)
     - Outbound Rule (#100) : ALLOW | Protocol TCP | Port Range 1024–65535 | Destination 10.0.2.0/24 (Return traffic to App Subnet)
+
+---
+
+#### DHCP
+
+- DHCP (Dynamic Host Configuration Protocol) is a network management (application layer) protocol that automatically assigns IP configuration to devices connected to a network.
+- Whenever a computer, server, laptop, or virtual machine joins a network, it needs certain network configuration details to communicate with other devices. These details typically include : IP address, Subnet mask, Default gateway, DNS server addresses, Lease duration, Other optional network configuration parameters.
+- Without DHCP, an administrator would need to manually configure these settings on every device. DHCP automates this process. With DHCP, the administrator configures a DHCP server and defines an IP address pool. So whenever a device connects, DHCP automatically provides the required network configuration.
+- DHCP uses UDP (User Datagram Protocol). The DHCP Server uses UDP 67 port where it receives client requests, and DHCP Client uses UDP 68 port where it receives server responses.
+- _Why does DHCP use UDP instead of TCP?_ : DHCP needs to configure a device that may not yet have an IP address. TCP requires connection establishment and IP-level communication, which makes it unsuitable for initial address assignment. UDP allows DHCP clients to send broadcast requests without first establishing a connection.
+- _How DHCP works and assigns IP addresses_ : When a client connects to a network without an IP address, it broadcasts a DHCP Discover message. The DHCP server responds with an Offer containing an available IP address and configuration parameters. The client selects an offer and sends a Request. Finally, the server sends an Acknowledgment confirming the allocation. This four-step process is called DORA (Discover, Offer, Request, Acknowledge)
+- _Types of DHCP allocation_ : DHCP supports three important address allocation methods :
+  - _Dynamic allocation_ : The DHCP server dynamically assigns an available IP address from its configured pool for a specific lease duration. When a lease expires and an address becomes available, it can be allocated again. Use cases - Employee laptops, Wi-Fi networks, temporary machines.
+  - _Automatic allocation_ : The DHCP server automatically assigns an IP address to a client, generally retaining that assignment permanently. Unlike dynamic allocation, the address is not intended to be reused simply because a lease expires. Use cases : Networks requiring automatically managed but relatively persistent assignments.
+  - _Manual allocation (DHCP reservation)_ : The administrator associates a particular client identity, commonly its MAC address or client identifier, with a specific IP address. Whenever this client requests an IP address, the DHCP server provides its reserved address. Use cases : Printers, infrastructure devices, monitoring servers, and network appliances.
+
+#### ICMP
+
+- ICMP (Internet Control Message Protocol) is a network-layer control and diagnostic protocol used by network devices to communicate error conditions and operational information.
+- ICMP is a network-layer protocol used by hosts and routers to report network errors and provide diagnostic information. It is commonly used by tools such as ping and traceroute to troubleshoot connectivity and routing problems.
+- One of the most familiar uses of ICMP is the ping command. ICMP is primarily used to :
+  - Report network communication errors.
+  - Test connectivity between devices.
+  - Identify unreachable destinations.
+  - Identify routing and packet delivery problems.
+  - Determine whether packets are taking a particular path through a network.
+
+---
