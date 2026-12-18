@@ -132,6 +132,16 @@ _**Amazon Route 53 concepts**_ :
   - _time to live (TTL)_ : The amount of time, in seconds, that you want a DNS resolver to cache (store) the values for a record before submitting another request to Route 53 to get the current values for that record. If the DNS resolver receives another request for the same domain before the TTL expires, the resolver returns the cached value.
     - A longer TTL reduces your Route 53 charges, which are based in part on the number of DNS queries that Route 53 responds to. A shorter TTL reduces the time that DNS resolvers route traffic to older resources after you change the values in a record, for example, by changing the IP address for the web server for www.example.com.
 
+- **Types of records in Route53** : Amazon Route 53 supports 17 standard DNS record types plus Alias records, an AWS-specific extension used to route traffic directly to AWS resources and other records in a hosted zone. Some of the main records are mentioned below :
+  - _A record_ : Maps a domain or subdomain to an IPv4 address.
+  - _AAAA record_ : Maps a domain or subdomain to an IPv6 address.
+  - _CNAME record_ : (Canonical Name) Points a non-root domain or subdomain to another domain name. Cannot be used at the zone apex (root domain) and incurs query charges.
+  - _Alias_ : Route 53–specific record that routes traffic to AWS resources (like CloudFront, S3 static websites, ELB, and API Gateway) or same-type records in the hosted zone. Works at the zone apex and is free for AWS resource queries.
+  - _MX record_ : Directs incoming email to mail servers along with priority values.
+  - _TXT record_ : Stores text values used for domain verification, SPF, DKIM, and DMARC.
+  - _NS record_ : Lists the authoritative name servers for the hosted zone (auto-created).
+  - _SOA record_ : Stores administrative metadata about the hosted zone (auto-created).
+
 - <ins>**Control and data plane concepts**</ins> : Here's an overview of the concepts that are related to how Amazon Route 53 divides its functionality into a control and a data plane. Like most AWS services, Route 53 includes a control plane and a data plane.
   - The control plane enables you to perform management operations such as creating, updating, and deleting resources.
   - The data plane provides the service's core functionality. Both are built to be reliable.
