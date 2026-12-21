@@ -156,3 +156,65 @@ With multi-site active/active, because the workload is running in more than one 
 It should also be noted that recovery times for a data disaster involving data corruption, deletion, or obfuscation will always be greater than zero and the recovery point will always be at some point before the disaster was discovered. If the additional complexity and cost of a multi-site active/active (or hot standby) approach is required to maintain near zero recovery times, then additional efforts should be made to maintain security and to prevent human error to mitigate against human disasters.
 
 ---
+
+### AWS DataSync
+
+AWS DataSync is a managed data transfer service that automates and accelerates moving large datasets between on-premises storage, other cloud providers, and AWS storage services (like Amazon S3, EFS, and FSx).
+
+DataSync works with the following on-premises storage systems :- Network File System (NFS), Server Message Block (SMB), Hadoop Distributed File Systems (HDFS), Object storage.
+
+DataSync works with the following AWS storage services :- Amazon S3, Amazon EFS, Amazon FSx for Windows File Server, Amazon FSx for Lustre, Amazon FSx for OpenZFS, Amazon FSx for NetApp ONTAP
+
+- These are some of the main use cases for DataSync :
+  - _Migrate data_ – Transfer active datasets rapidly over the network into AWS storage services. DataSync includes automatic encryption and data integrity validation to help make sure that your data arrives securely, intact, and ready to use.
+  - _Archive cold data_ – Move cold data stored in on-premises storage directly to durable and secure long-term storage classes such as S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive. Doing so can free up on-premises storage capacity and help you shut down legacy systems.
+  - _Replicate data_ – Copy data into most Amazon S3 storage classes, choosing the most cost-effective one for your needs. You can also send data to Amazon EFS or Amazon FSx for a standby file system.
+  - _Transfer data for timely in-cloud processing_ – Transfer data in or out of AWS for processing. This approach can speed up critical hybrid cloud workflows across many industries. These include machine learning in the life-sciences industry, video production in media and entertainment, big-data analytics in financial services, and seismic research in the oil and gas industry.
+
+- By using DataSync, you can get the following benefits :
+  - _Automate data movement_ – DataSync makes it easier to transfer data over the network between storage systems and services. DataSync automates both the management of data-transfer processes and the infrastructure required for high performance and secure data transfers.
+  - _Transfer data securely_ – DataSync provides end-to-end security, including encryption and data integrity validation, to help ensure that your data arrives securely, intact, and ready to use. DataSync accesses your AWS storage through built-in AWS security mechanisms, such as AWS Identity and Access Management (IAM) roles. It also supports virtual private cloud (VPC) endpoints, giving you the option to transfer data without traversing the public internet and further increasing the security of data copied online.
+  - _Move data faster_ – DataSync uses a purpose-built network protocol and a parallel, multi-threaded architecture to accelerate your transfers. This approach speeds up migrations, recurring data-processing workflows for analytics and machine learning, and data-protection processes.
+
+**DataSync transfer architecture**
+
+_Transferring between on-premises storage and AWS_ : The following diagram shows a high-level overview of DataSync transferring files between self-managed, on-premises storage systems and AWS services.
+
+![on-premisesStorageTransfer](https://docs.aws.amazon.com/images/datasync/latest/userguide/images/DataSync-chart-on-prem.png)
+
+- The diagram illustrates a common DataSync use case :
+  - A DataSync agent copying data from an on-premises storage system.
+  - Data moving into AWS, encrypted using Transport Layer Security (TLS).
+  - DataSync copying data to a supported AWS storage service.
+
+_Transferring between AWS storage services_ : The following diagram shows a high-level overview of DataSync transferring files between AWS services in the same AWS account.
+
+![AWSStorageTransfer](https://docs.aws.amazon.com/images/datasync/latest/userguide/images/DataSync-chart-agentless.png)
+
+- The diagram illustrates a common DataSync use case :
+  - DataSync copying data from a supported AWS storage service.
+  - Data moving across AWS Regions, encrypted using TLS.
+  - DataSync copying data to a supported AWS storage service.
+
+- When transferring between AWS storage services in the same account (whether in the same AWS Region or across AWS Regions in the same partition), no agent is required. Your data remains in the AWS network and doesn't traverse the public internet.
+
+_Transferring between AWS storage services and storage systems in other clouds_ : With DataSync, you can transfer data between other cloud storage systems and AWS services. In this context, cloud storage systems can include :-
+
+- Self-managed storage systems, such as an NFS file server in your virtual private cloud (VPC) within AWS.
+- Storage systems or services hosted by another cloud provider.
+
+  ![OtherStorageTransfer](https://docs.aws.amazon.com/images/datasync/latest/userguide/images/datasync-diagram-other-clouds.png)
+
+**AWS DataSync Concepts** :
+
+- _Agent_ : An agent is a virtual machine (VM) appliance that DataSync uses to read from and write to storage during a transfer. DataSync provides two types of agents, with one handling Basic mode tasks and another handling Enhanced mode tasks.
+  - You can deploy an agent in your storage environment on VMware ESXi, Linux Kernel-based Virtual Machine (KVM), Nutanix AHV (using the KVM agent image), or Microsoft Hyper-V hypervisors. For storage in a virtual private cloud (VPC) in AWS, you can deploy an agent as an Amazon EC2 instance.
+- _Location_ : A location describes where you're copying data from or to. Each DataSync transfer (also known as a task) has a source and destination location.
+- _Task_ : A task describes a DataSync transfer. It identifies a source and destination location along with details about how to copy data between those locations. You also can specify how a task handles metadata, deleted files, and permissions.
+- _Task execution_ : A task execution is an individual run of a DataSync transfer task. There are several phases involved in a task execution.
+- _Task Modes_ :
+  - _Basic mode_ : Transfers files/objects between supported locations with standard quotas (up to 50 million files per task in typical setups).
+  - _Enhanced mode_ : Built for high-scale object transfers (such as S3-to-S3), removing file-count limits and adding parallel operations and richer reporting.
+- _Security & Networking_ : Supports in-flight encryption, end-to-end data validation, IPv6, Kerberos authentication for SMB, and VPC endpoints via AWS PrivateLink.
+
+---
